@@ -101,6 +101,26 @@ async function logToMods(application, inviteCode) {
 }
 
 module.exports = async function handler(req, res) {
+  // Public aggregate only. Count each X handle once across repeated applications.
+  if (req.method === 'GET' && req.query.count === '1') {
+    try {
+      const { list } = require('@vercel/blob');
+      const handles = new Set();
+      let cursor;
+      do {
+        const page = await list({ prefix: 'applications/', limit: 1000, cursor });
+        for (const { pathname } of page.blobs) {
+          const match = pathname.match(/Z-([a-z0-9_]{1,15})(?:-[^/]+)?\.json$/i);
+          if (match) handles.add(match[1].toLowerCase());
+        }
+        cursor = page.hasMore ? page.cursor : undefined;
+      } while (cursor);
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30');
+      return res.status(200).json({ count: handles.size });
+    } catch {
+      return res.status(503).json({ error: 'Count unavailable' });
+    }
+  }
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed.' });
   }

@@ -53,14 +53,14 @@
     #members[hidden]{display:none}
     #members{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;border-top:1px solid #62422b;padding:40px 0;scroll-margin-top:80px}
     #members h2{font-size:clamp(34px,4vw,52px);line-height:1.05;margin:12px 0}
-    .portraits{position:relative;width:94%;max-width:390px;aspect-ratio:1.1;margin:auto;isolation:isolate}
-    .portraits button{position:absolute;border:2px solid #ffedcb55;box-shadow:0 5px 10px #10080366;border-radius:50%;aspect-ratio:1;padding:0;display:grid;place-items:center;touch-action:none;cursor:grab;user-select:none;color:#20140e;font:bold clamp(13px,1.4vw,18px) system-ui;transition:scale .18s}
-    .portraits button{overflow:hidden;transform:translate(-50%,-50%)}
-    .portraits button svg{display:block;width:100%;height:100%;pointer-events:none}
-    .portraits button:hover,.portraits button:focus-visible{scale:1.1;z-index:2}
-    .portraits button:active{cursor:grabbing;z-index:3}
-    @media(max-width:680px){main .hero{padding-top:76px}.lamps{width:50%;height:84px}.chai{width:184px}.shelf{margin-top:-12px}#members{grid-template-columns:1fr}.portraits{max-width:330px}}
-    @media(prefers-reduced-motion:reduce){.portraits button{transition:none}}
+    #members{grid-template-columns: minmax(0, 2fr) minmax(0, 3fr)}
+    #members a{color:#ffb567;text-underline-offset:4px}
+    .post-wrap{min-width:0;width:100%;max-width:550px;margin:auto}
+    .post-wrap blockquote{margin:0;border:1px solid #333639;border-radius:16px;background:#000;color:#eff3f4;padding:20px;font:17px/1.45 system-ui}
+    #members blockquote a{color:#1d9bf0;text-decoration:none}
+    #members blockquote strong{color:white}
+    @media(max-width:760px){#members{grid-template-columns:minmax(0,1fr);gap:12px}}
+    @media(max-width:680px){main .hero{padding-top:76px}.lamps{width:50%;height:84px}.chai{width:184px}.shelf{margin-top:-12px}#members{grid-template-columns:1fr}}
   
     body{isolation:isolate;overflow-x:clip}
     .cafe-view{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
@@ -151,10 +151,19 @@
       <p id="signup-total" hidden></p>
     </section>
 
-    <section id="members" hidden>
-      <div><h2>Who’s at the table?</h2><p>We’re a community of people in Lucknow who share ideas, help each other out and sometimes build things together.</p></div>
-      <div class="portraits" aria-label="Sample avatars"></div>
+    <section id="members" aria-labelledby="origin-heading">
+      <div><p class="local">Lucknow Tpot</p><h2 id="origin-heading">How it started</h2>
+        <a href="https://x.com/tabishcodes/status/2135440074838003852" target="_blank" rel="noopener noreferrer">View the conversation on X ↗</a>
+      </div>
+      <div class="post-wrap">
+        <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none" data-align="center">
+          <a href="https://twitter.com/tabishcodes" target="_blank" rel="noopener noreferrer"><strong>bugz</strong> @tabishcodes</a>
+          <p>I'll spin up a community/group for us. Time to bring Lucknow up in Tech 👀</p>
+          <a href="https://twitter.com/tabishcodes/status/2135440074838003852">View post on X</a>
+        </blockquote>
+      </div>
     </section>
+    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
     <script>
     (() => {
       const total = document.querySelector('#signup-total');
@@ -171,87 +180,7 @@
       }
       refresh(); setInterval(refresh,60000);
       document.addEventListener('visibilitychange',refresh);
-      if(new URLSearchParams(location.search).get('preview') !== 'members') return;
-      document.querySelector('#members').hidden = false;
-      const wall = document.querySelector('.portraits');
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-      function portrait(i) {
-        const skin = ['#d78954','#ffca88','#a96342','#edaa72','#c97a52'][i%5];
-        const shirt = ['#446f64','#bf4d2b','#ef9d38','#71453b','#fce4ad','#35716e','#cb5d34'][(i*3)%7];
-        const hair = ['#30201b','#48251a','#201918'][i%3];
-        const style = i%7;
-        const fringe = [
-          'M24 47Q12 18 39 17Q53 1 81 19L71 25Q84 32 75 48L66 32Q51 40 32 33Z',
-          'M23 53Q12 10 50 12Q88 10 77 53Q69 45 57 28Q49 41 23 53Z',
-          'M22 47Q10 43 17 30Q13 16 29 17Q37 3 49 13Q65 1 72 17Q90 16 82 36L76 47L68 34Q55 42 47 33Q39 40 30 35Z',
-          'M23 46Q18 10 52 15Q83 16 76 48L68 30Q43 35 29 29Z',
-          'M23 49Q11 16 49 14Q82 11 78 46L69 36L64 42L57 31L54 41L32 40L31 32Z',
-          'M23 46Q14 15 46 14Q70 6 81 32L71 47L66 30L44 38L45 30L30 42Z',
-          'M22 48Q13 10 50 13Q88 12 78 50Q56 37 50 26Q43 40 22 48Z'
-        ][style];
-        return `<svg viewBox="0 0 100 100" aria-hidden="true" stroke="#241612" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-          ${[1,4,6].includes(style)?'<rect x="17" y="16" width="66" height="77" rx="30" fill="'+hair+'"/>':''}
-          ${style===4?'<circle cx="52" cy="14" r="13" fill="'+hair+'"/>':''}
-          <path fill="${shirt}" d="M7 105Q10 77 50 76Q90 77 93 105Z"/>
-          <path fill="${skin}" d="M40 66v13q10 14 20 0V66Z"/>
-          <g transform="rotate(${(i%5-2)*3} 50 50)">
-            <path fill="${skin}" d="M24 44C10 41 13 62 25 60C32 86 68 86 75 60C87 62 90 41 76 44C76 6 24 6 24 44Z"/>
-            <path fill="${hair}" d="${fringe}"/>
-            ${style===3?'<path fill="'+shirt+'" d="M20 31Q22 5 51 7Q79 8 80 31Z"/><rect x="18" y="26" width="64" height="12" rx="5" fill="'+shirt+'"/>':''}
-            ${[0,5,10,14,17].includes(i)?'<path fill="'+hair+'" d="M25 53Q34 66 41 60Q50 55 59 60Q66 66 75 53Q74 80 50 81Q26 80 25 53Z"/>':''}
-            <path d="M38 48v4m24-4v4" stroke-width="4"/>
-            <path d="M44 65q6 5 12-1" stroke="${[0,5,10,14,17].includes(i)?'#ffdda7':'#241612'}" fill="none"/>
-            ${[0,2,6,9,11,15,17].includes(i)?'<g fill="none"><circle cx="37" cy="50" r="10"/><circle cx="63" cy="50" r="10"/><path d="M47 49h6"/></g>':''}
-          </g></svg>`;
-      }
-      const palette = ['#f7a45f','#afcdb6','#f8d990','#e79178','#f5e5c9','#c8a37c'];
-      const dots=[];
-      [3,4,5,4,3].forEach((n,row)=>{
-        for(let col=0;col<n;col++){
-          const i=dots.length, b=document.createElement('button');
-          b.type='button'; b.innerHTML=portrait(i); b.setAttribute('aria-label','Flick portrait '+(i+1));
-          const size=i===9?19:[15,17,13,16,14][(i*3+row)%5];
-          Object.assign(b.style,{width:size+'%',left:50+(col-(n-1)/2)*19.5+'%',top:50+(row-2)*19.5+'%',background:palette[i%6]});
-          wall.append(b);
-          const d={b,x:0,y:0,vx:0,vy:0}; dots.push(d);
-          b.onpointerdown=e=>{
-            if(e.button!==0)return;
-            b.setPointerCapture(e.pointerId); d.id=e.pointerId;
-            d.px=e.clientX; d.py=e.clientY; d.t=e.timeStamp; d.vx=d.vy=0;
-          };
-          b.onpointermove=e=>{
-            if(d.id!==e.pointerId)return;
-            const dx=e.clientX-d.px,dy=e.clientY-d.py,dt=Math.max(8,e.timeStamp-d.t);
-            d.x+=dx; d.y+=dy; d.vx=dx*1000/dt; d.vy=dy*1000/dt;
-            d.px=e.clientX; d.py=e.clientY; d.t=e.timeStamp;
-          };
-          b.onlostpointercapture=e=>{if(e.pointerId===d.id){d.id=null;if(e.timeStamp-d.t>90)d.vx=d.vy=0;}};
-          b.onclick=e=>{if(!e.detail){d.vy=-600;d.vx=200;}};
-        }
-      });
-      let previous=0,visible=false;
-      function frame(t){
-        if(!visible)return;
-        const dt=Math.min(.032,(t-previous)/1000); previous=t;
-        const bounds=wall.getBoundingClientRect();
-        dots.forEach((d,i)=>{
-          if(d.id==null){
-            if(reduce.matches)d.x=d.y=d.vx=d.vy=0;
-            for(const k of ['x','y']){
-              const v='v'+k;
-              d[v]=Math.max(-1200,Math.min(1200,d[v]-42*d[k]*dt))*Math.exp(-5*dt);
-              d[k]+=d[v]*dt;
-            }
-          }
-          const drift=reduce.matches||d.id!=null?0:3;
-          const r=d.b.offsetWidth/2;
-          const x=Math.max(r-d.b.offsetLeft,Math.min(bounds.width-r-d.b.offsetLeft,d.x+drift*Math.sin(t*.001+i)));
-          const y=Math.max(r-d.b.offsetTop,Math.min(bounds.height-r-d.b.offsetTop,d.y+drift*Math.cos(t*.0013+i*3)));
-          d.b.style.transform='translate(-50%,-50%) translate('+x+'px,'+y+'px)';
-        });
-        requestAnimationFrame(frame);
-      }
-      new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)requestAnimationFrame(frame);}).observe(wall);
+
     })();
     </script>
 

@@ -26,6 +26,54 @@ function fmtDate(iso) {
   return new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ' IST';
 }
 
+function renderCharts() {
+  const el = document.getElementById('charts');
+  const total = applications.length || 1;
+  const count = (fn) => applications.filter(fn).length;
+  const wa = count((a) => a.platform === 'WhatsApp');
+  const dc = count((a) => a.platform === 'Discord');
+  const C = 2 * Math.PI * 42;
+  const waLen = (wa / total) * C;
+  const donut = `<svg width="110" height="110" viewBox="0 0 110 110">
+    <circle cx="55" cy="55" r="42" fill="none" stroke="#e7e5e4" stroke-width="15"/>
+    <circle cx="55" cy="55" r="42" fill="none" stroke="#5865f2" stroke-width="15"
+      stroke-dasharray="${C}" stroke-dashoffset="${-waLen}" transform="rotate(-90 55 55)"/>
+    <circle cx="55" cy="55" r="42" fill="none" stroke="#25d366" stroke-width="15"
+      stroke-dasharray="${waLen} ${C}" transform="rotate(-90 55 55)"/>
+    <text x="55" y="52" text-anchor="middle" font-size="22" font-weight="800" fill="#1c1917">${applications.length}</text>
+    <text x="55" y="70" text-anchor="middle" font-size="10" fill="#78716c">applied</text></svg>`;
+  const roles = {};
+  applications.forEach((a) => { roles[a.role || '—'] = (roles[a.role || '—'] || 0) + 1; });
+  const roleRows = Object.entries(roles).sort((x, y) => y[1] - x[1]).slice(0, 6)
+    .map(([k, v]) => `<div class="bar-row"><span>${esc(k)}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round((v / total) * 100)}%"></div></div>
+      <strong>${v}</strong></div>`).join('') || '<p class="empty">No data yet</p>';
+  const days = [...Array(7)].map((_, i) => {
+    const d = new Date(Date.now() - (6 - i) * 864e5);
+    const key = d.toISOString().slice(0, 10);
+    return { label: d.toLocaleDateString('en-IN', { weekday: 'narrow' }),
+             n: count((a) => (a.appliedAt || '').slice(0, 10) === key) };
+  });
+  const maxDay = Math.max(1, ...days.map((d) => d.n));
+  const dayBars = days.map((d) => `<div class="day-col"><strong style="color:#1c1917">${d.n || ''}</strong>
+    <div class="day-bar" style="height:${Math.max(3, (d.n / maxDay) * 72)}px"></div><span>${d.label}</span></div>`).join('');
+  const st = (s) => count((a) => (a.status || 'pending') === s);
+  el.innerHTML = `<div class="charts">
+    <div class="chart-card"><h3>WhatsApp vs Discord</h3><div class="donut-wrap">${donut}
+      <div class="legend">
+        <span><span class="dot" style="background:#25d366"></span>WhatsApp <b>${wa}</b></span>
+        <span><span class="dot" style="background:#5865f2"></span>Discord <b>${dc}</b></span>
+      </div></div></div>
+    <div class="chart-card"><h3>Who's applying</h3>${roleRows}</div>
+    <div class="chart-card"><h3>Last 7 days</h3><div class="day-bars">${dayBars}</div></div>
+    <div class="chart-card"><h3>Status</h3>
+      <div class="bar-row"><span>Pending</span><div class="bar-track"><div class="bar-fill" style="width:${(st('pending') / total) * 100}%;background:#f59e0b"></div></div><strong>${st('pending')}</strong></div>
+      <div class="bar-row"><span>Invited</span><div class="bar-track"><div class="bar-fill" style="width:${(st('invited') / total) * 100}%;background:#22c55e"></div></div><strong>${st('invited')}</strong></div>
+      <div class="bar-row"><span>Rejected</span><div class="bar-track"><div class="bar-fill" style="width:${(st('rejected') / total) * 100}%;background:#ef4444"></div></div><strong>${st('rejected')}</strong></div>
+    </div>
+  </div>`;
+}
+
 function render() {
   const q = document.getElementById('search').value.trim().toLowerCase();
   const shown = applications.filter((a) =>
@@ -34,10 +82,7 @@ function render() {
   );
   const pending = applications.filter((a) => (a.status || 'pending') === 'pending').length;
   countEl.textContent = `· ${applications.length} total · ${pending} pending`;
-  const tally = (key) => applications.reduce((m, a) => { const k = a[key] || '—'; m[k] = (m[k] || 0) + 1; return m; }, {});
-  const fmtTally = (m) => Object.entries(m).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${k}: <strong>${v}</strong>`).join(' · ');
-  document.getElementById('stats').innerHTML =
-    `Platform — ${fmtTally(tally('platform'))}<br>Roles — ${fmtTally(tally('role'))}<br>Status — ${fmtTally(tally('status'))}`;
+  renderCharts();
   if (view === 'table' && shown.length) {
     listEl.innerHTML = `<div class="table-wrap"><table><thead><tr>
       <th>Name</th><th>X handle</th><th>Email</th><th>Role</th><th>Here for</th><th>Platform</th><th>Status</th><th>Applied</th><th>Actions</th>

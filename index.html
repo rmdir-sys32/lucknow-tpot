@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lucknow Tpot 🫖 — Lucknow tech, over chai</title>
+  <meta name="description" content="Lucknow Tpot: a Discord community for tech people from Lucknow. Get a personal one-time invite." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top"><span class="mark">🫖</span> Lucknow Tpot</a>
+    <nav>
+      <a href="#rules">Rules</a>
+      <a class="nav-cta" href="#join">Join Discord</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Discord community · Lucknow</p>
+      <h1>Lucknow tech,<br />over <span class="accent">chai.</span></h1>
+      <p class="lede">Meet builders, students, and founders from your city.</p>
+      <div class="chips" aria-label="Who it's for">
+        <span>💻 Developers</span><span>🎓 Students</span><span>🎨 Designers</span>
+        <span>🚀 Founders</span><span>🤖 AI / Data</span>
+      </div>
+      <a class="btn" href="#join">Apply to join →</a>
+      <p class="micro">Apply with your X handle · We verify manually · Invite sent to your X DMs</p>
+    </section>
+
+    <section class="grid3" aria-label="What happens here">
+      <article class="card"><span class="icon">🛠️</span><h2>Build</h2><p>Share projects. Find collaborators.</p></article>
+      <article class="card"><span class="icon">🧠</span><h2>Learn</h2><p>Ask questions. Get unstuck.</p></article>
+      <article class="card"><span class="icon">🤝</span><h2>Meet</h2><p>Know your city's tech people.</p></article>
+    </section>
+
+
+    <section class="block">
+      <h2 class="block-title">Joining takes a minute</h2>
+      <ol class="steps">
+        <li><strong>1</strong><span>Fill the form</span></li>
+        <li><strong>2</strong><span>We verify your X account</span></li>
+        <li><strong>3</strong><span>Invite arrives in your DMs</span></li>
+      </ol>
+    </section>
+
+    <section id="rules" class="block">
+      <h2 class="block-title">Rules</h2>
+      <div class="chips big">
+        <span>✅ Be decent</span>
+        <span>🚫 No spam or scams</span>
+        <span>🪪 Display name = name + @handle</span>
+        <span>🔗 Don't share invites</span>
+      </div>
+      <p class="micro">AutoMod + mods keep it clean. AI flags, humans decide bans.</p>
+    </section>
+
+    <section id="join" class="block join">
+      <h2 class="block-title">Apply to join</h2>
+      <p class="micro">No instant link — we check every X handle by hand, then DM your invite on X. Keep your DMs open.</p>
+      <form id="join-form" novalidate>
+        <label>Name<input name="name" type="text" autocomplete="name" maxlength="60" required placeholder="Your name" /></label>
+        <label>X handle<input name="handle" type="text" maxlength="30" required placeholder="@yourhandle" /></label>
+        <label>I am a
+          <select name="role" required>
+            <option value="">Choose</option>
+            <option>Student</option><option>Developer</option><option>Designer</option>
+            <option>Founder / indie hacker</option><option>Data / AI</option><option>Other tech</option>
+          </select>
+        </label>
+        <label>Here for<input name="lookingFor" type="text" maxlength="140" required placeholder="People / learning / collaborators…" /></label>
+        <label class="check wide"><input name="dmOpen" type="checkbox" required /><span>📩 My X DMs are open, so you can send me the invite there.</span></label>
+        <p class="micro wide" style="margin:0">Not sure? On X: Settings → Privacy and safety → Direct Messages → allow message requests from everyone.</p>
+        <label class="check wide"><input name="agree" type="checkbox" required /><span>I agree to the rules and will introduce myself with my X handle.</span></label>
+        <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn wide" type="submit" id="join-btn">Submit application</button>
+      </form>
+      <div id="result" class="result" hidden></div>
+    </section>
+  </main>
+
+  <footer>🫖 Lucknow Tpot · <span id="year"></span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

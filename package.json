@@ -1,0 +1,16 @@
+{
+  "description": "Lucknow Tpot homepage with manual X verification applications and one-time Discord invites",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "lucknow-tpot",
+  "private": true,
+  "scripts": {
+    "check": "node --check api/join.js && node --check app.js",
+    "dev": "vercel dev"
+  },
+  "version": "0.1.0",
+  "dependencies": {
+    "@vercel/blob": "^3.0.1"
+  }
+}

@@ -324,5 +324,12 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <dialog id="success-dialog" style="border:1px solid #62422b;border-radius:16px;background:#261a14;color:#ffefd6;padding:28px;max-width:min(420px,90vw);text-align:center;box-shadow:0 24px 60px #000a">
+    <p style="font-size:40px;margin:0 0 8px">🫖</p>
+    <h3 style="margin:0 0 10px;font-family:Georgia,serif">Application received!</h3>
+    <p style="margin:0 0 20px;line-height:1.6">We will email you with the community link. Please keep an eye on your email.</p>
+    <button id="success-close" style="background:#ff933f;color:#170e06;font:700 16px system-ui;border:0;border-radius:8px;padding:12px 28px;cursor:pointer">Got it</button>
+  </dialog>
+  <style>#success-dialog::backdrop{background:#000a}</style>
 </body>
 </html>

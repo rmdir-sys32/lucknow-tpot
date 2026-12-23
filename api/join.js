@@ -167,6 +167,7 @@ module.exports = async function handler(req, res) {
     lookingFor: clean(body.lookingFor, 140),
     platform: clean(body.platform, 20),
     email: clean(body.email, 120).toLowerCase(),
+    whatsapp: clean(body.whatsapp, 20),
   };
 
   if (application.role === 'Other' && !application.roleOther) {
@@ -181,6 +182,14 @@ module.exports = async function handler(req, res) {
   }
   if (body.agree !== true) {
     return res.status(400).json({ error: 'Please agree to the rules.' });
+  }
+  if (application.platform === 'WhatsApp') {
+    if (!application.whatsapp || application.whatsapp.replace(/\D/g, '').length < 10) {
+      return res.status(400).json({ error: 'Since you prefer WhatsApp, please add a valid WhatsApp number.' });
+    }
+    if (!application.email) {
+      return res.status(400).json({ error: 'Since you prefer WhatsApp, email is required so we can reach you.' });
+    }
   }
   if (application.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(application.email)) {
     return res.status(400).json({ error: 'That email looks invalid — fix it or leave it blank.' });

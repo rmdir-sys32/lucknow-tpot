@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Lucknow Tpot — Lucknow tech, over chai</title>
-  <meta name="description" content="Lucknow Tpot: a Tech community for tech people from Lucknow. Get a personal one-time invite." />
+  <title>Lucknow Tpot — Chai, Coffee &amp; Code in Lucknow</title>
+  <meta name="description" content="Lucknow Tpot: Meet people in tech across Lucknow. Share code, swap café recommendations and meet over chai or coffee." />
   <link rel="stylesheet" href="/styles.css" />
 <style>
     body{background:#100f0d;color:#fff5e4}
@@ -17,14 +17,26 @@
     :focus-visible{outline:3px solid #ffe2ae;outline-offset:4px}
     section[id]{scroll-margin-top:96px}
     main .hero{position:relative;text-align:left;padding:clamp(44px,6vw,88px) 0}
-    .hero h1{font-size:clamp(44px,7vw,88px);line-height:1.03;letter-spacing:-.045em;margin:0}
+    .hero h1{font-size:clamp(40px,7vw,88px);line-height:1.03;letter-spacing:-.045em;margin:0}
     .hero .lede{max-width:min(54%,490px);margin:24px 0 28px;font-size:clamp(17px,1.6vw,21px)}
+    .local{font:600 14px/1.5 system-ui;letter-spacing:.05em;color:#fca75e;margin:0 0 16px}
     .chai{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:36%;max-width:370px}
     main #rules{margin:0;border-block:1px solid #413930;padding:26px 0;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
     #rules h2{margin:0;font-size:22px}.guidelines,.guidelines span{display:flex;align-items:center;gap:10px}.guidelines{flex-wrap:wrap;gap:16px 32px}
     #faq details{border-top:1px solid #413930;padding:6px 0}#faq summary:hover{color:#ff933f}
-    @media(max-width:680px){.chai{position:static;transform:none;width:124px;margin-bottom:16px}.hero .lede{max-width:none}.nav .brand{font-size:17px}.nav nav{gap:12px}.nav .nav-cta{padding:9px 12px}.guidelines{align-items:start;flex-direction:column}main #rules{display:block}#rules h2{margin-bottom:16px}.hero .btn{width:100%}}
+    @media(max-width:680px){.chai{position:static;transform:none;width:164px;margin-bottom:16px}.hero .lede{max-width:none}.nav .brand{font-size:17px}.nav nav{gap:12px}.nav .nav-cta{padding:9px 12px}.guidelines{align-items:start;flex-direction:column}main #rules{display:block}#rules h2{margin-bottom:16px}.hero .btn{width:100%}}
     @media(max-width:390px){.brand svg{display:none}.nav nav a[href="#rules"]{display:none}}
+    #join-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
+    #join-form label:not(.check){display:flex;flex-direction:column;gap:8px;min-width:0;font-size:16px;font-weight:600;line-height:1.4}
+    #join-form label:not(.check) :is(input,select){box-sizing:border-box;width:100%;min-width:0;height:50px;margin:auto 0 0;padding:0 14px;background-color:#100f0d;border:1px solid #61594e;border-radius:8px;color:#fff5e4;font:400 16px/1.4 system-ui;color-scheme:dark}
+    #join-form input::placeholder,#join-form select:invalid{color:#bcb3a7;opacity:1}
+    #join-form select option{color:#fff5e4;background:#100f0d}
+    #join-form .wide{grid-column:1/-1}
+    #join-form .check{display:flex;flex-direction:row;align-items:flex-start;gap:12px;margin:0;font:400 16px/1.5 system-ui;cursor:pointer}
+    #join-form .check input{appearance:auto;flex:0 0 20px;width:20px;height:20px;min-height:0;padding:0;margin:2px 0;accent-color:#ff933f;cursor:pointer}
+    #join-form :is(input,select):focus-visible{outline:2px solid #ff933f;outline-offset:2px}
+    #join-form .check a{color:#ffae6a;text-decoration:underline}
+    @media(max-width:700px){#join-form{grid-template-columns:minmax(0,1fr);gap:18px}}
   </style>
 </head>
 <body>
@@ -44,15 +56,26 @@
         <path fill="#ff913e" d="M22 204l137-74 178 82-139 78z"/>
         <path d="M198 290v21M48 191l175 84M232 239l-20 1 1 11m56-31 20-1-1-11m-48 39 19-36"/>
         <ellipse cx="157" cy="198" rx="76" ry="31" fill="#c85422" stroke="none"/>
+        <g transform="translate(-20 40) scale(.76)">
         <path fill="#ffefce" d="M80 85l21 115c7 30 111 30 118 0l21-115z"/>
         <path fill="#df6929" d="M91 111l18 84c6 23 96 23 102 0l18-84z"/>
         <ellipse cx="160" cy="84" rx="80" ry="34" fill="#fff0d0"/>
-        <ellipse cx="160" cy="89" rx="68" ry="25" fill="#a73d1b"/>
-        <path stroke="#ffd59c" d="M109 87q12-13 38-13m-26 14 8-3m-15 49 10 55m23-48 2 54m28-54-4 55m32-64-9 56"/>
-        <path stroke="#fff0d0" stroke-width="6" d="M146 85c22-24-26-32-1-65m30 61c21-24-18-30 3-47"/>
+        <ellipse cx="160" cy="89" rx="68" ry="25" fill="#b34b1c"/>
+        <path fill="#ff943f" d="M136 89L108 7 66-5 70-18 119-4 150 85Z"/>
+        <g fill="#ffe6b4" stroke-width="3"><rect x="113" y="77" width="28" height="22" rx="5" transform="rotate(18 127 88)"/><rect x="158" y="72" width="30" height="24" rx="5" transform="rotate(-16 173 84)"/></g>
+        <path stroke="#ffd59c" d="M114 134l10 55m23-48 2 54m28-54-4 55m32-64-9 56"/>
+        </g>
+        <path stroke="#ffefce" stroke-width="7" d="M220 96c17-24-24-30-3-60m28 64c20-22-15-32 4-52"/>
+        <path fill="#fff0d0" fill-rule="evenodd" d="M281 133c66-20 57 53-4 51zM292 146l-3 22c24-5 30-32 3-22z"/>
+        <path fill="#fff0d0" d="M165 126l6 57c6 47 108 47 114 0l6-57z"/>
+        <ellipse cx="228" cy="126" rx="63" ry="26" fill="#ffefce"/>
+        <ellipse cx="228" cy="129" rx="52" ry="18" fill="#522715"/>
+        <path fill="#ffcf8c" stroke="none" d="M228 140q-40-19-14-20 9 0 14 6 5-6 14-6 26 1-14 20"/>
+        <path d="M176 185q45 35 104 1" stroke="#ec712d" stroke-width="7"/>
       </svg>
-      <h1>Lucknow tech,<br />over <span class="accent">chai.</span></h1>
-      <p class="lede">Share code, find a café to work from, or drop in for a casual chat with people in Lucknow’s tech community.</p>
+      <p class="local">Lucknow’s tech community</p>
+      <h1>Chai, Coffee<br />&amp; <span class="accent">Code.</span></h1>
+      <p class="lede">Hot chai, cold chai or coffee? Pick a café in Lucknow, bring your latest side project or just come for a chat.</p>
       <a class="btn" href="#join">Apply to join <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </section>
 
@@ -67,28 +90,27 @@
 
     <section id="join" class="block join">
       <h2 class="block-title">Apply to join</h2>
-      <form id="join-form" novalidate>
+      <form id="join-form">
         <label>Name<input name="name" type="text" autocomplete="name" maxlength="60" required placeholder="Your name" /></label>
-        <label>Twitter / X username<input name="handle" type="text" maxlength="30" required placeholder="@yourhandle" /></label>
+        <label>X handle<input name="handle" type="text" maxlength="30" required placeholder="@yourhandle" /></label>
         <label><span>Email <span style="font-weight:400;color:var(--muted)">(optional)</span></span><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" /></label>
-        <label>I am a
+        <label>Your role
           <select name="role" required>
-            <option value="">Choose</option>
+            <option value="">Select your role</option>
             <option>Student</option><option>Developer</option><option>Designer</option>
             <option>Founder / indie hacker</option><option>Data / AI</option><option>Other tech</option>
           </select>
         </label>
-        <label>Here for<input name="lookingFor" type="text" maxlength="140" required placeholder="People / learning / collaborators…" /></label>
-        <label>Join via
+        <label>What brings you here?<input name="lookingFor" type="text" maxlength="140" required placeholder="Meet people, share code…" /></label>
+        <label>Preferred platform
           <select name="platform" required>
-            <option value="">Choose</option>
+            <option value="">Select a platform</option>
             <option>WhatsApp</option>
             <option>Discord</option>
           </select>
         </label>
-        <label class="check wide"><input name="dmOpen" type="checkbox" required /><span>My X DMs are open, so you can send me the invite there.</span></label>
-        <p class="micro wide" style="margin:0">Not sure? On X: Settings → Privacy and safety → Direct Messages → allow message requests from everyone.</p>
-        <label class="check wide"><input name="agree" type="checkbox" required /><span>I agree to the rules.</span></label>
+        <label class="check wide"><input name="dmOpen" type="checkbox" required /><span>My X DMs are open for the invite.</span></label>
+        <label class="check wide"><input name="agree" type="checkbox" required /><span>I agree to the <a href="#rules">community rules</a>.</span></label>
         <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <button class="btn wide" type="submit" id="join-btn">Submit application</button>
       </form>

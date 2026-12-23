@@ -9,7 +9,7 @@
     "check": "node --check api/join.js && node --check app.js",
     "dev": "vercel dev",
     "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2020 --module esnext --moduleResolution bundler --jsx react-jsx components/layout-text-flip-demo.tsx",
-    "build": "npm run typecheck && tailwindcss -i components/flip.css -o public/flip.css --minify && esbuild components/layout-text-flip-demo.tsx --bundle --minify --jsx=automatic --outfile=public/flip.js && node -e \"const fs=require('node:fs'); for(const f of ['index.html','admin.html','admin.js','app.js','styles.css','assets','robots.txt','llms.txt','sitemap.xml']) fs.cpSync(f,'public/'+f,{recursive:true})\""
+    "build": "npm run typecheck && tailwindcss -i components/flip.css -o public/flip.css --minify && esbuild components/layout-text-flip-demo.tsx --bundle --minify --jsx=automatic --outfile=public/flip.js && node -e \"const fs=require('node:fs'); for(const f of ['index.html','admin.html','welcome.html','admin.js','app.js','styles.css','assets','robots.txt','llms.txt','sitemap.xml']) fs.cpSync(f,'public/'+f,{recursive:true})\""
   },
   "version": "0.1.0",
   "dependencies": {

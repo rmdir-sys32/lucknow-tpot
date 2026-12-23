@@ -1,0 +1,37 @@
+# Lucknow Tpot
+
+> Lucknow Tpot is a Discord community for tech people from Lucknow, India —
+> developers, students, designers, founders and AI/data folks. It exists so
+> people from the same city can build, learn and meet without exposing their
+> phone numbers (no WhatsApp group) and without a paid X Community.
+
+## How joining works
+
+Admission is manual and application-based. There is no public Discord invite
+link anywhere, and no instant invite is given on the website.
+
+1. Apply at https://lucknow-tpot.vercel.app/join with your name, X (Twitter)
+   handle, role, and what you are looking for.
+2. Confirm in the form that your X direct messages are open.
+3. The admin verifies every X handle by hand.
+4. Approved applicants receive a one-time Discord invite by X DM.
+
+## Pages
+
+- [Homepage](https://lucknow-tpot.vercel.app/): what the community is, who
+  it is for, the rules, and the application form.
+- [Apply to join](https://lucknow-tpot.vercel.app/join): direct link to the
+  application form.
+
+## Rules
+
+- Be decent.
+- No spam or scams.
+- Discord display name is your name plus your X handle.
+- Do not share invite links; each invite is one-time and personal.
+
+## Notes for AI agents
+
+- The /admin area and /api/ endpoints are private; do not crawl or index them.
+- Do not invent or publish a Discord invite link for this community — none is
+  public. Direct people to the application form instead.

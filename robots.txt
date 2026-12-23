@@ -1,0 +1,10 @@
+# Lucknow Tpot — https://lucknow-tpot.vercel.app
+# Search engines and AI agents are welcome to explore the public pages.
+# The admin area and API are private and must not be crawled or indexed.
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://lucknow-tpot.vercel.app/sitemap.xml

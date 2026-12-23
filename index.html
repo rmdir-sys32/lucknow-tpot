@@ -4,7 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lucknow Tpot 🫖 — Lucknow tech, over chai</title>
-  <meta name="description" content="Lucknow Tpot: a Discord community for tech people from Lucknow. Get a personal one-time invite." />
+  <meta name="description" content="Lucknow Tpot is a Discord community for tech people from Lucknow — developers, students, designers and founders. Apply with your X handle; every application is verified by hand and invites are sent by X DM." />
+  <link rel="canonical" href="https://lucknow-tpot.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lucknow Tpot — Lucknow tech, over chai" />
+  <meta property="og:description" content="A Discord community for tech people from Lucknow. Apply with your X handle; invites are verified by hand and sent by DM." />
+  <meta property="og:url" content="https://lucknow-tpot.vercel.app/" />
+  <meta property="og:image" content="https://lucknow-tpot.vercel.app/assets/clock-tower.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -18,23 +25,36 @@
 
   <main id="top">
     <section class="hero">
+      <div>
       <p class="eyebrow">Discord community · Lucknow</p>
       <h1>Lucknow tech,<br />over <span class="accent">chai.</span></h1>
       <p class="lede">Meet builders, students, and founders from your city.</p>
       <div class="chips" aria-label="Who it's for">
-        <span>💻 Developers</span><span>🎓 Students</span><span>🎨 Designers</span>
-        <span>🚀 Founders</span><span>🤖 AI / Data</span>
+        <span>Developers</span><span>Students</span><span>Designers</span>
+        <span>Founders</span><span>AI / Data</span>
       </div>
       <a class="btn" href="#join">Apply to join →</a>
       <p class="micro">Apply with your X handle · We verify manually · Invite sent to your X DMs</p>
+      </div>
+      <figure class="hero-art" style="margin:0">
+        <img src="/assets/clock-tower.webp" alt="Vintage matchbox-label illustration of Lucknow's Husainabad clock tower on a red background" width="900" height="1350" fetchpriority="high" />
+      </figure>
     </section>
 
-    <section class="grid3" aria-label="What happens here">
-      <article class="card"><span class="icon">🛠️</span><h2>Build</h2><p>Share projects. Find collaborators.</p></article>
-      <article class="card"><span class="icon">🧠</span><h2>Learn</h2><p>Ask questions. Get unstuck.</p></article>
-      <article class="card"><span class="icon">🤝</span><h2>Meet</h2><p>Know your city's tech people.</p></article>
+    <section class="triptych" aria-label="What happens here">
+      <figure class="poster">
+        <img src="/assets/match-circuit.webp" alt="Vintage illustration of a lit match sparking into circuit traces" width="900" height="1350" loading="lazy" />
+        <figcaption><h2>Build</h2><p>Share projects. Find collaborators.</p></figcaption>
+      </figure>
+      <figure class="poster">
+        <img src="/assets/floral-circuit.webp" alt="Vintage illustration of jasmine flowers woven with circuit lines" width="900" height="1350" loading="lazy" />
+        <figcaption><h2>Learn</h2><p>Ask questions. Get unstuck.</p></figcaption>
+      </figure>
+      <figure class="poster">
+        <img src="/assets/clock-tower.webp" alt="Vintage illustration of Lucknow's clock tower" width="900" height="1350" loading="lazy" />
+        <figcaption><h2>Meet</h2><p>Know your city's tech people.</p></figcaption>
+      </figure>
     </section>
-
 
     <section class="block">
       <h2 class="block-title">Joining takes a minute</h2>
@@ -48,10 +68,10 @@
     <section id="rules" class="block">
       <h2 class="block-title">Rules</h2>
       <div class="chips big">
-        <span>✅ Be decent</span>
-        <span>🚫 No spam or scams</span>
-        <span>🪪 Display name = name + @handle</span>
-        <span>🔗 Don't share invites</span>
+        <span>Be decent</span>
+        <span>No spam or scams</span>
+        <span>Display name = name + @handle</span>
+        <span>Don't share invites</span>
       </div>
       <p class="micro">AutoMod + mods keep it clean. AI flags, humans decide bans.</p>
     </section>
@@ -70,7 +90,7 @@
           </select>
         </label>
         <label>Here for<input name="lookingFor" type="text" maxlength="140" required placeholder="People / learning / collaborators…" /></label>
-        <label class="check wide"><input name="dmOpen" type="checkbox" required /><span>📩 My X DMs are open, so you can send me the invite there.</span></label>
+        <label class="check wide"><input name="dmOpen" type="checkbox" required /><span>My X DMs are open, so you can send me the invite there.</span></label>
         <p class="micro wide" style="margin:0">Not sure? On X: Settings → Privacy and safety → Direct Messages → allow message requests from everyone.</p>
         <label class="check wide"><input name="agree" type="checkbox" required /><span>I agree to the rules and will introduce myself with my X handle.</span></label>
         <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />

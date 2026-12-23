@@ -5,6 +5,7 @@ const countEl = document.getElementById('count');
 const errEl = document.getElementById('login-err');
 let applications = [];
 let filter = 'all';
+let view = 'cards';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const token = () => sessionStorage.getItem('lt-admin-token') || '';
@@ -33,6 +34,37 @@ function render() {
   );
   const pending = applications.filter((a) => (a.status || 'pending') === 'pending').length;
   countEl.textContent = `· ${applications.length} total · ${pending} pending`;
+  const tally = (key) => applications.reduce((m, a) => { const k = a[key] || '—'; m[k] = (m[k] || 0) + 1; return m; }, {});
+  const fmtTally = (m) => Object.entries(m).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${k}: <strong>${v}</strong>`).join(' · ');
+  document.getElementById('stats').innerHTML =
+    `Platform — ${fmtTally(tally('platform'))}<br>Roles — ${fmtTally(tally('role'))}<br>Status — ${fmtTally(tally('status'))}`;
+  if (view === 'table' && shown.length) {
+    listEl.innerHTML = `<div class="table-wrap"><table><thead><tr>
+      <th>Name</th><th>X handle</th><th>Email</th><th>Role</th><th>Here for</th><th>Platform</th><th>Status</th><th>Applied</th><th>Actions</th>
+      </tr></thead><tbody>${shown.map((a) => {
+        const status = a.status || 'pending';
+        const bare = esc(a.handle).replace('@', '');
+        return `<tr><td>${esc(a.name)}</td>
+        <td><a href="https://x.com/${bare}" target="_blank" rel="noopener">${esc(a.handle)}</a></td>
+        <td>${esc(a.email || '—')}</td><td>${esc(a.role)}</td>
+        <td class="wrap">${esc(a.lookingFor)}</td><td>${esc(a.platform || '—')}</td>
+        <td><span class="badge ${status}">${status}</span></td><td>${fmtDate(a.appliedAt)}</td>
+        <td>${status !== 'invited' ? `<button data-path="${esc(a.pathname)}" data-status="invited">Invite</button>` : ''}
+        ${status !== 'rejected' ? `<button data-path="${esc(a.pathname)}" data-status="rejected">Reject</button>` : ''}</td></tr>`;
+      }).join('')}</tbody></table></div>`;
+    listEl.querySelectorAll('button[data-status]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        btn.disabled = true;
+        try {
+          await api('PATCH', { pathname: btn.dataset.path, status: btn.dataset.status });
+          const app = applications.find((x) => x.pathname === btn.dataset.path);
+          if (app) app.status = btn.dataset.status;
+          render();
+        } catch (e) { alert(e.message); btn.disabled = false; }
+      });
+    });
+    return;
+  }
   if (!shown.length) {
     listEl.innerHTML = '<p class="empty">No applications here yet 🫖</p>';
     return;
@@ -111,6 +143,22 @@ document.getElementById('export').addEventListener('click', () => {
   a.download = `lucknow-tpot-applications-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
   URL.revokeObjectURL(url);
+});
+document.getElementById('export-csv').addEventListener('click', () => {
+  const cols = ['name','handle','email','role','lookingFor','platform','status','dmOpen','appliedAt'];
+  const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const csv = [cols.join(','), ...applications.map((a) => cols.map((c) => cell(c === 'status' ? (a.status || 'pending') : a[c])).join(','))].join('\n');
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `lucknow-tpot-applications-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+document.getElementById('view-toggle').addEventListener('click', (e) => {
+  view = view === 'cards' ? 'table' : 'cards';
+  e.target.textContent = view === 'cards' ? '▦ Table view' : '▤ Card view';
+  render();
 });
 document.getElementById('refresh').addEventListener('click', () => load().catch((e) => alert(e.message)));
 document.getElementById('logout').addEventListener('click', () => {

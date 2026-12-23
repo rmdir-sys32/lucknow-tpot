@@ -53,6 +53,11 @@
     .admin-head h1 { color:#fff; }
     button:focus-visible, a:focus-visible, input:focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
     .empty { text-align:center; color:#78716c; padding:40px 0; }
+      .table-wrap { overflow-x:auto; background:#fff; border:1px solid #e7e5e4; border-radius:14px; }
+    table { border-collapse:collapse; width:100%; font-size:.92rem; color:#1c1917; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid #f5f5f4; white-space:nowrap; }
+    th { background:#fafaf9; font-weight:700; }
+    td.wrap { white-space:normal; min-width:160px; }
   </style>
 </head>
 <body>
@@ -69,7 +74,9 @@
     <div class="admin-head">
       <h1>🫖 Applications <span id="count" style="color:#78716c;font-size:1rem"></span></h1>
       <div>
-        <button id="export" style="font:inherit;padding:8px 14px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:#fff;cursor:pointer">⬇ Export backup</button>
+        <button id="export" style="font:inherit;padding:8px 14px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:#fff;cursor:pointer">⬇ JSON</button>
+        <button id="export-csv" style="font:inherit;padding:8px 14px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:#fff;cursor:pointer">⬇ CSV</button>
+        <button id="view-toggle" style="font:inherit;padding:8px 14px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:#fff;cursor:pointer">▦ Table view</button>
         <button id="refresh" style="font:inherit;padding:8px 14px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:#fff;cursor:pointer">↻ Refresh</button>
         <button id="logout" style="font:inherit;padding:8px 14px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:#fff;cursor:pointer">Log out</button>
       </div>
@@ -81,6 +88,7 @@
       <button data-filter="rejected">Rejected</button>
       <input id="search" type="search" placeholder="Search name or @handle…" />
     </div>
+    <p id="stats" style="color:#57534e;margin:0 0 14px"></p>
     <div id="list"></div>
   </main>
 

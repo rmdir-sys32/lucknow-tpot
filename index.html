@@ -44,10 +44,10 @@
     .hero h1,.block-title,#members h2{font-family:Georgia,serif;font-weight:700;letter-spacing:-.045em}
     .hero .accent,.hero .local{color:#ffb567}
     .lamps{position:absolute;right:0;top:0;width:42%;height:110px;overflow:visible;pointer-events:none}
-    .chai{top:58%;width:34%}
+    .chai{top:60%;width:40%;right:0;max-width:445px}
     #join-form{background:#261a14;border-color:#62422b}
     #join-form label:not(.check) :is(input,select){background-color:#17100c;border-color:#79573d}
-    .shelf{width:clamp(116px,19vw,194px);float:right;margin-top:-24px;pointer-events:none}
+    .shelf{width:clamp(132px,22vw,240px);float:right;margin-top:-24px;pointer-events:none}
     #faq details:first-of-type{clear:both}
     #signup-total{color:#f4c994;font-size:15px;margin:16px 0 0;font-variant-numeric:tabular-nums}
     #members[hidden]{display:none}
@@ -55,9 +55,11 @@
     #members h2{font-size:clamp(34px,4vw,52px);line-height:1.05;margin:12px 0}
     .portraits{position:relative;width:94%;max-width:390px;aspect-ratio:1.1;margin:auto;isolation:isolate}
     .portraits button{position:absolute;border:2px solid #ffedcb55;box-shadow:0 5px 10px #10080366;border-radius:50%;aspect-ratio:1;padding:0;display:grid;place-items:center;touch-action:none;cursor:grab;user-select:none;color:#20140e;font:bold clamp(13px,1.4vw,18px) system-ui;transition:scale .18s}
+    .portraits button{overflow:hidden;transform:translate(-50%,-50%)}
+    .portraits button svg{display:block;width:100%;height:100%;pointer-events:none}
     .portraits button:hover,.portraits button:focus-visible{scale:1.1;z-index:2}
     .portraits button:active{cursor:grabbing;z-index:3}
-    @media(max-width:680px){main .hero{padding-top:76px}.lamps{width:50%;height:84px}.chai{width:148px}.shelf{margin-top:-12px}#members{grid-template-columns:1fr}.portraits{max-width:330px}}
+    @media(max-width:680px){main .hero{padding-top:76px}.lamps{width:50%;height:84px}.chai{width:184px}.shelf{margin-top:-12px}#members{grid-template-columns:1fr}.portraits{max-width:330px}}
     @media(prefers-reduced-motion:reduce){.portraits button{transition:none}}
   </style>
 </head>
@@ -76,7 +78,17 @@
       <defs><radialGradient id="amber"><stop stop-color="#ffc856" stop-opacity=".38"/><stop offset="1" stop-color="#ff972c" stop-opacity="0"/></radialGradient></defs>
       <g transform="translate(44 55) scale(0.84)"><circle cy="30" r="108" fill="url(#amber)"/><path d="M0 -90V0" stroke="#ae7750" stroke-width="3"/><g stroke="#160e09" stroke-width="3"><circle cy="25" r="13" fill="#fff4a9"/><path d="M-8 0h16l24 25h-64Z" fill="#cd622e"/><path d="M-6 2l-10 20" stroke="#ffb950"/></g></g><g transform="translate(185 24) scale(0.62)"><circle cy="30" r="108" fill="url(#amber)"/><path d="M0 -90V0" stroke="#ae7750" stroke-width="3"/><g stroke="#160e09" stroke-width="3"><circle cy="25" r="13" fill="#fff4a9"/><path d="M-8 0h16l24 25h-64Z" fill="#cd622e"/><path d="M-6 2l-10 20" stroke="#ffb950"/></g></g><g transform="translate(302 66) scale(1)"><circle cy="30" r="108" fill="url(#amber)"/><path d="M0 -90V0" stroke="#ae7750" stroke-width="3"/><g stroke="#160e09" stroke-width="3"><circle cy="25" r="13" fill="#fff4a9"/><path d="M-8 0h16l24 25h-64Z" fill="#cd622e"/><path d="M-6 2l-10 20" stroke="#ffb950"/></g></g>
       </svg>
-      <svg class="chai" viewBox="0 0 360 330" aria-hidden="true" fill="none" stroke="#100e0c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <svg class="chai" style="overflow:visible" viewBox="0 0 445 330" aria-hidden="true" fill="none" stroke="#100e0c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <g transform="translate(370 4)" stroke="#20130e" stroke-width="4" stroke-linejoin="round">
+          <circle cy="72" r="115" fill="url(#amber)" stroke="none"/>
+          <ellipse cy="204" rx="40" ry="11" fill="#8e4f2b"/><ellipse cy="199" rx="39" ry="10" fill="#e8a852"/>
+          <path d="M-6 62h12v118l12 18q-17 6-36 0l12-18Z" fill="#df9849"/>
+          <path d="M30 65v47" stroke="#f4c476" stroke-width="2.5"/><circle cx="30" cy="114" r="5" fill="#ffc460"/>
+          <circle cy="12" r="9" fill="#dc9648"/>
+          <path fill="#ffac45" d="M-38 14Q0 3 38 14L61 80Q0 95-61 80Z"/>
+          <path d="M-22 14l-14 63M-8 14l-5 61M8 14l5 61M22 14l14 63" stroke="#fff2b4"/>
+          <ellipse cy="80" rx="61" ry="9" fill="#ffe9a0"/><path d="M-15 81q15 29 30 0" fill="#fff6bc"/>
+        </g>
         <path fill="#fa8735" d="M22 213l136-75 179 82v22l-139 78-176-84z"/>
         <path fill="#fff0d0" d="M29 207v22l169 83 132-74v-21z"/>
         <path fill="#ff913e" d="M22 204l137-74 178 82-139 78z"/>
@@ -107,7 +119,7 @@
     </section>
 
     <section id="members" hidden>
-      <div><p class="local">Community preview · Sample initials</p><h2>Who’s at the table?</h2><p>Drag a circle and flick it across the table.</p></div>
+      <div><p class="local">Community preview · Illustrated avatars</p><h2>Who’s at the table?</h2><p><svg width="32" height="26" viewBox="0 0 32 26" fill="none" stroke="#ffb567" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-right:6px"><path d="M2 22C1 7 17 7 13 16S1 7 28 4m-6-2 7 2-4 6"/></svg>Drag a portrait in a circle, then flick it.</p></div>
       <div class="portraits" aria-label="Sample avatars"></div>
     </section>
     <script>
@@ -130,13 +142,41 @@
       document.querySelector('#members').hidden = false;
       const wall = document.querySelector('.portraits');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-      const names = 'AR SK ZH NN MJ RK AS TA PK VS KR AM SG FK AK NS YA ID MS'.split(' ');
+      function portrait(i) {
+        const skin = ['#d78954','#ffca88','#a96342','#edaa72','#c97a52'][i%5];
+        const shirt = ['#446f64','#bf4d2b','#ef9d38','#71453b','#fce4ad','#35716e','#cb5d34'][(i*3)%7];
+        const hair = ['#30201b','#48251a','#201918'][i%3];
+        const style = i%7;
+        const fringe = [
+          'M24 47Q12 18 39 17Q53 1 81 19L71 25Q84 32 75 48L66 32Q51 40 32 33Z',
+          'M23 53Q12 10 50 12Q88 10 77 53Q69 45 57 28Q49 41 23 53Z',
+          'M22 47Q10 43 17 30Q13 16 29 17Q37 3 49 13Q65 1 72 17Q90 16 82 36L76 47L68 34Q55 42 47 33Q39 40 30 35Z',
+          'M23 46Q18 10 52 15Q83 16 76 48L68 30Q43 35 29 29Z',
+          'M23 49Q11 16 49 14Q82 11 78 46L69 36L64 42L57 31L54 41L32 40L31 32Z',
+          'M23 46Q14 15 46 14Q70 6 81 32L71 47L66 30L44 38L45 30L30 42Z',
+          'M22 48Q13 10 50 13Q88 12 78 50Q56 37 50 26Q43 40 22 48Z'
+        ][style];
+        return `<svg viewBox="0 0 100 100" aria-hidden="true" stroke="#241612" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          ${[1,4,6].includes(style)?'<rect x="17" y="16" width="66" height="77" rx="30" fill="'+hair+'"/>':''}
+          ${style===4?'<circle cx="52" cy="14" r="13" fill="'+hair+'"/>':''}
+          <path fill="${shirt}" d="M7 105Q10 77 50 76Q90 77 93 105Z"/>
+          <path fill="${skin}" d="M40 66v13q10 14 20 0V66Z"/>
+          <g transform="rotate(${(i%5-2)*3} 50 50)">
+            <path fill="${skin}" d="M24 44C10 41 13 62 25 60C32 86 68 86 75 60C87 62 90 41 76 44C76 6 24 6 24 44Z"/>
+            <path fill="${hair}" d="${fringe}"/>
+            ${style===3?'<path fill="'+shirt+'" d="M20 31Q22 5 51 7Q79 8 80 31Z"/><rect x="18" y="26" width="64" height="12" rx="5" fill="'+shirt+'"/>':''}
+            ${[0,5,10,14,17].includes(i)?'<path fill="'+hair+'" d="M25 53Q34 66 41 60Q50 55 59 60Q66 66 75 53Q74 80 50 81Q26 80 25 53Z"/>':''}
+            <path d="M38 48v4m24-4v4" stroke-width="4"/>
+            <path d="M44 65q6 5 12-1" stroke="${[0,5,10,14,17].includes(i)?'#ffdda7':'#241612'}" fill="none"/>
+            ${[0,2,6,9,11,15,17].includes(i)?'<g fill="none"><circle cx="37" cy="50" r="10"/><circle cx="63" cy="50" r="10"/><path d="M47 49h6"/></g>':''}
+          </g></svg>`;
+      }
       const palette = ['#f7a45f','#afcdb6','#f8d990','#e79178','#f5e5c9','#c8a37c'];
       const dots=[];
       [3,4,5,4,3].forEach((n,row)=>{
         for(let col=0;col<n;col++){
           const i=dots.length, b=document.createElement('button');
-          b.type='button'; b.textContent=names[i]; b.setAttribute('aria-label','Flick sample '+names[i]);
+          b.type='button'; b.innerHTML=portrait(i); b.setAttribute('aria-label','Flick portrait '+(i+1));
           const size=i===9?19:[15,17,13,16,14][(i*3+row)%5];
           Object.assign(b.style,{width:size+'%',left:50+(col-(n-1)/2)*19.5+'%',top:50+(row-2)*19.5+'%',background:palette[i%6]});
           wall.append(b);
@@ -221,7 +261,16 @@
     </section>
 
     <section id="faq" class="block" aria-labelledby="faq-title">
-      <svg class="shelf" viewBox="0 0 200 85" aria-hidden="true" stroke="#100b08" stroke-width="3" stroke-linejoin="round">
+      <svg class="shelf" viewBox="-73 -25 273 110" aria-hidden="true" stroke="#100b08" stroke-width="3" stroke-linejoin="round"><g transform="translate(-36 -24) scale(.47)" stroke="#20130e" stroke-width="4" stroke-linejoin="round">
+          <circle cy="72" r="115" fill="url(#amber)" stroke="none"/>
+          <ellipse cy="204" rx="40" ry="11" fill="#8e4f2b"/><ellipse cy="199" rx="39" ry="10" fill="#e8a852"/>
+          <path d="M-6 62h12v118l12 18q-17 6-36 0l12-18Z" fill="#df9849"/>
+          <path d="M30 65v47" stroke="#f4c476" stroke-width="2.5"/><circle cx="30" cy="114" r="5" fill="#ffc460"/>
+          <circle cy="12" r="9" fill="#dc9648"/>
+          <path fill="#ed8950" d="M-38 14Q0 3 38 14L61 80Q0 95-61 80Z"/>
+          <path d="M-22 14l-14 63M-8 14l-5 61M8 14l5 61M22 14l14 63" stroke="#fff2b4"/>
+          <ellipse cy="80" rx="61" ry="9" fill="#ffe9a0"/><path d="M-15 81q15 29 30 0" fill="#fff6bc"/>
+        </g>
         <path fill="#84a890" d="M6 30h17v47H6z"/><path fill="#f7b652" d="M23 14h20v63H23z"/><path fill="#d96b42" d="M43 25l16-5 17 52-16 5z"/><path stroke="#ffedc4" d="M10 40h9m8-15h12m-12 5h12M58 62l9-3"/>
         <path fill="#ba552a" d="M75 54l61-27 60 26v7l-61 23-60-22z"/>
         <g transform="matrix(15 6 -15 6 136 27)" stroke-width=".13"><rect width="4" height="4" fill="#ffdf9c"/><rect x="1" y="0" width="1" height="1" fill="#805040"/><rect x="3" y="0" width="1" height="1" fill="#805040"/><rect x="0" y="1" width="1" height="1" fill="#805040"/><rect x="2" y="1" width="1" height="1" fill="#805040"/><rect x="1" y="2" width="1" height="1" fill="#805040"/><rect x="3" y="2" width="1" height="1" fill="#805040"/><rect x="0" y="3" width="1" height="1" fill="#805040"/><rect x="2" y="3" width="1" height="1" fill="#805040"/></g>

@@ -123,7 +123,7 @@ function render() {
     return `
     <article class="app-card">
       <div class="app-top">
-        <span class="app-name">${esc(a.name)}<a href="https://x.com/${bare}" target="_blank" rel="noopener">${handle}</a></span>
+        <span class="app-name">${esc(a.name)}<a href="https://x.com/${bare}" target="_blank" rel="noopener" title="View on X"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z"/></svg>${handle}</a></span>
         <span class="badge ${status}">${status}</span>
       </div>
       <div class="app-chips">
@@ -139,12 +139,12 @@ function render() {
         ${section('Here for', a.lookingFor, !a.workingOn && !a.canHelp)}
       </div>
       <div class="app-contact">
-        ${a.email ? `<span>✉️ <a href="mailto:${esc(a.email)}">${esc(a.email)}</a></span>` : ''}
-        ${a.linkedin ? `<span>in <a href="${esc(linkedinHref)}" target="_blank" rel="noopener">${esc(a.linkedin)}</a></span>` : ''}
+        ${a.email ? `<span><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg><a href="mailto:${esc(a.email)}">${esc(a.email)}</a></span>` : ''}
+        ${a.linkedin ? `<span><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg><a href="${esc(linkedinHref)}" target="_blank" rel="noopener">${esc(a.linkedin)}</a></span>` : ''}
         ${a.whatsapp ? `<span>WhatsApp: ${esc(a.whatsapp)}</span>` : ''}
       </div>
       <div class="app-actions">
-        <a class="primary" href="https://x.com/${bare}" target="_blank" rel="noopener">Verify on X ↗</a>
+        <a class="primary" href="https://x.com/${bare}" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z"/></svg>Verify on X ↗</a>
         ${status !== 'invited' ? `<button data-path="${esc(a.pathname)}" data-status="invited">Mark invited</button>` : ''}
         ${status !== 'rejected' ? `<button data-path="${esc(a.pathname)}" data-status="rejected">Reject</button>` : ''}
         ${status !== 'pending' ? `<button data-path="${esc(a.pathname)}" data-status="pending">Back to pending</button>` : ''}

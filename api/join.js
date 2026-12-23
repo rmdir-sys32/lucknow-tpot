@@ -90,6 +90,7 @@ async function logToMods(application, inviteCode) {
           `**Role:** ${application.role}\n` +
           `**Based in:** ${application.area}\n` +
           `**Here for:** ${application.lookingFor}\n` +
+          `**Prefers:** ${application.platform}\n` +
           `**Invite code:** \`${inviteCode}\` (one use, 24h)`,
       }),
     });
@@ -117,9 +118,10 @@ module.exports = async function handler(req, res) {
     role: clean(body.role, 40),
     area: clean(body.area, 60) || 'Lucknow',
     lookingFor: clean(body.lookingFor, 140),
+    platform: clean(body.platform, 20),
   };
 
-  if (!application.name || !application.role || !application.lookingFor) {
+  if (!application.name || !application.role || !application.lookingFor || !['Discord','WhatsApp'].includes(application.platform)) {
     return res.status(400).json({ error: 'Please fill every field.' });
   }
   if (!/^@[A-Za-z0-9_]{1,15}$/.test(application.handle)) {

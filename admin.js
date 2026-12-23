@@ -48,7 +48,7 @@ function render() {
         <span class="badge ${status}">${status}</span>
       </div>
       <p class="app-meta">
-        ${esc(a.role)} · here for: ${esc(a.lookingFor)}<br>
+        ${esc(a.role)} · here for: ${esc(a.lookingFor)} · prefers: <strong>${esc(a.platform || '—')}</strong><br>
         DMs open: ${a.dmOpen ? '✅ confirmed' : '—'} · Applied ${fmtDate(a.appliedAt)}
       </p>
       <div class="app-actions">

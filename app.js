@@ -77,7 +77,7 @@ form.addEventListener('submit', async (event) => {
     if (body.applied) {
       showResult('ok', `
         <h3>Application received, ${escapeHtml(body.name)} 🫖</h3>
-        <p>We'll verify <strong>${escapeHtml(body.handle)}</strong> on X and DM your Discord invite there. Keep your DMs open — no link is given out on this page.</p>`);
+        <p>We'll verify <strong>${escapeHtml(body.handle)}</strong> on X and email your join link once you're approved. No link is given out on this page.</p>`);
     } else if (body.shared) {
       showResult('ok', `
         <h3>You're in, ${escapeHtml(body.name)} 🎉</h3>

@@ -25,7 +25,7 @@
     #rules h2{margin:0;font-size:22px}.guidelines,.guidelines span{display:flex;align-items:center;gap:10px}.guidelines{flex-wrap:wrap;gap:16px 32px}
     #faq details{border-top:1px solid #413930;padding:6px 0}#faq summary:hover{color:#ff933f}
     @media(max-width:680px){.chai{position:static;transform:none;width:164px;margin-bottom:16px}.hero .lede{max-width:none}.nav .brand{font-size:17px}.nav nav{gap:12px}.nav .nav-cta{padding:9px 12px}.guidelines{align-items:start;flex-direction:column}main #rules{display:block}#rules h2{margin-bottom:16px}.hero .btn{width:100%}}
-    @media(max-width:390px){.brand svg{display:none}.nav nav a[href="#rules"]{display:none}}
+    @media(max-width:390px){.brand svg{display:none}.nav nav a[href="#rules-faq"]{display:none}}
     #join-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
     #join-form label:not(.check){display:flex;flex-direction:column;gap:8px;min-width:0;font-size:16px;font-weight:600;line-height:1.4}
     #join-form label:not(.check) :is(input,select){box-sizing:border-box;width:100%;min-width:0;height:50px;margin:auto 0 0;padding:0 14px;background-color:#100f0d;border:1px solid #61594e;border-radius:8px;color:#fff5e4;font:400 16px/1.4 system-ui;color-scheme:dark}
@@ -85,7 +85,19 @@
   </style>
   <link rel="stylesheet" href="/flip.css" />
   <script defer src="/flip.js"></script>
-</head>
+<style>#rules-faq .guidelines{display:flex;flex-wrap:wrap;gap:16px 24px;margin:16px 0}#rules-faq .guidelines span{display:flex;align-items:center;gap:8px}</style><style>#chai-flip .inline-mark{width:.64em;height:.64em;vertical-align:baseline;color:#ffad69;display:inline-block}</style><style>
+.x-post{background:#101418;color:#eff3f4;border:1px solid #42484c;border-radius:16px;padding:20px;font:16px/1.45 Arial,sans-serif}
+.x-post-head{display:flex;align-items:center;gap:10px;position:static;background:none;padding:0}
+.x-post-head strong,.x-quote strong{color:#eff3f4}
+.x-post a,#members .x-post a{color:#a6afb6;text-decoration:none}
+.x-post a:hover{text-decoration:underline}
+.x-post .x-view,#members .x-post .x-view{color:#70b9ed}
+.x-avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#865938;color:#ffe8c6;font:bold 20px Arial,sans-serif}
+.x-mark{margin-left:auto;font-size:25px}
+.x-post>p{margin:18px 0;overflow-wrap:anywhere}
+.x-quote{border:1px solid #42484c;border-radius:14px;padding:14px;margin:0 0 16px}
+.x-quote p{margin:8px 0 0}
+</style><style>#chai-flip .word-swap{font-family:"Courier New",Courier,monospace!important;font-weight:400;font-size:clamp(26px,6vw,63px);color:#df8768;letter-spacing:-.055em;gap:.28em;line-height:1.25;margin-top:.14em}#chai-flip .thinking-mark{width:1em;flex:none;text-align:center} @media(max-width:680px){#chai-flip .word-swap{font-size:min(10.6vw,56px)}}</style></head>
 <body>
   <svg class="cafe-view" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -111,7 +123,7 @@
   <header class="nav">
     <a class="brand" href="#top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M7 6V3m5 3V3"/></svg>Lucknow Tpot</a>
     <nav>
-      <a href="#rules">Rules</a>
+      <a href="#rules-faq">Rules</a>
       <a class="nav-cta" href="#join">Apply to join</a>
     </nav>
   </header>
@@ -147,7 +159,7 @@
         <path d="M176 185q45 35 104 1" stroke="#ec712d" stroke-width="7"/>
       </svg>
       <p class="local">Lucknow’s tech community</p>
-      <h1 id="chai-flip" aria-label="Chai and Code,">Chai and Code,</h1>
+      <h1 id="chai-flip" aria-label="Chai, Code,">Chai, Code,</h1>
       <p class="lede">Lucknow Tpot is a casual place to hang out, talk tech and find your next hackathon partner or co-founder.</p>
       <a class="btn" href="#join">Apply to join <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <p id="signup-total" hidden></p>
@@ -161,8 +173,6 @@
       </div>
       <div class="post-wrap">
         <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none" data-align="center">
-          <a href="https://twitter.com/tabishcodes" target="_blank" rel="noopener noreferrer"><strong>bugz</strong> @tabishcodes</a>
-          <p>I'll spin up a community/group for us. Time to bring Lucknow up in Tech 👀</p>
           <a href="https://twitter.com/tabishcodes/status/2135440074838003852">View post on X</a>
         </blockquote>
       </div>
@@ -188,16 +198,7 @@
     })();
     </script>
 
-    <section id="rules" class="block">
-      <h2 class="block-title">Rules</h2>
-      <div class="guidelines">
-        <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5c-3-3-6-2-8 1-2-3-5-4-8-1s-2 6 0 8l8 8 8-8q4-5 0-8Z"/></svg>Respect each other</span>
-        <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .01 0M6 6l12 12"/></svg>No spam or scams</span>
-        <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Keep invites private</span>
-      </div>
-    </section>
-
-    <section id="join" class="block join">
+<section id="join" class="block join">
       <svg aria-hidden="true" class="join-light" viewBox="300 0 140 225"><g transform="translate(370 4)" stroke="#20130e" stroke-width="4" stroke-linejoin="round">
           <circle cy="72" r="115" fill="url(#amber)" stroke="none"/>
           <ellipse cy="204" rx="40" ry="11" fill="#8e4f2b"/><ellipse cy="199" rx="39" ry="10" fill="#e8a852"/>
@@ -229,7 +230,8 @@
           </select>
         </label>
         <label class="check wide"><input name="dmOpen" type="checkbox" required /><span>My X DMs are open for the invite.</span></label>
-        <label class="check wide"><input name="agree" type="checkbox" required /><span>I agree to the <a href="#rules">community rules</a>.</span></label>
+        <p class="micro wide" style="margin:0"><a href="https://x.com/settings/direct_messages" target="_blank" rel="noopener noreferrer">Open X message settings ↗</a></p>
+        <label class="check wide"><input name="agree" type="checkbox" required /><span>I agree to the <a href="#rules-faq">community rules</a>.</span></label>
         <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <button class="btn wide" type="submit" id="join-btn">Submit application</button>
       </form>
@@ -252,6 +254,12 @@
         <g transform="matrix(15 6 -15 6 136 27)" stroke-width=".13"><rect width="4" height="4" fill="#ffdf9c"/><rect x="1" y="0" width="1" height="1" fill="#805040"/><rect x="3" y="0" width="1" height="1" fill="#805040"/><rect x="0" y="1" width="1" height="1" fill="#805040"/><rect x="2" y="1" width="1" height="1" fill="#805040"/><rect x="1" y="2" width="1" height="1" fill="#805040"/><rect x="3" y="2" width="1" height="1" fill="#805040"/><rect x="0" y="3" width="1" height="1" fill="#805040"/><rect x="2" y="3" width="1" height="1" fill="#805040"/></g>
         <path d="M111 51q10-10 6-21h9q-4 11 6 21-11 6-21 0Z" fill="#ffb453"/><circle cx="121" cy="27" r="8" fill="#ffb453"/><path d="M142 57q10-10 6-21h9q-4 11 6 21-11 6-21 0Z" fill="#ffeac1"/><circle cx="152" cy="33" r="8" fill="#ffeac1"/>
       </svg><h2 class="block-title" id="faq-title">FAQs</h2>
+<details id="rules-faq"><summary><strong>What are the community rules?</strong></summary><div class="guidelines">
+        <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5c-3-3-6-2-8 1-2-3-5-4-8-1s-2 6 0 8l8 8 8-8q4-5 0-8Z"/></svg>Respect each other</span>
+        <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .01 0M6 6l12 12"/></svg>No spam or scams</span>
+        <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Keep invites private</span>
+      </div></details>
+            <details><summary style="cursor:pointer;padding:12px 0"><strong>Who can join?</strong></summary><p class="micro">Real people with an established X account are welcome. There is no minimum follower count. Everyone must follow the community rules. Rule violations will not be tolerated.</p></details>
       <details>
         <summary style="cursor:pointer;padding:12px 0"><strong>How do I join?</strong></summary>
         <p class="micro">The form takes about a minute. We check your X account by hand and send your invite by DM on X if approved.</p>
@@ -263,7 +271,7 @@
     </section>
   </main>
 
-  <footer>Lucknow Tpot · <span id="year"></span></footer>
+  <footer><a href="https://x.com/tabishcodes" target="_blank" rel="noopener noreferrer">@tabishcodes</a> · Lucknow Tpot · <span id="year"></span></footer>
   <script src="/app.js"></script>
   <script>
     window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };

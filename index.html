@@ -6,34 +6,62 @@
   <title>Lucknow Tpot — Lucknow tech, over chai</title>
   <meta name="description" content="Lucknow Tpot: a Tech community for tech people from Lucknow. Get a personal one-time invite." />
   <link rel="stylesheet" href="/styles.css" />
+<style>
+    body{background:#100f0d;color:#fff5e4}
+    .nav .brand{display:flex;gap:9px;align-items:center;white-space:nowrap}
+    .brand svg,.guidelines svg{color:#ff933f;flex:none}
+    .nav .nav-cta,.hero .btn,#join-btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;background:#ff933f;color:#170e06;font:700 17px/1.25 system-ui;padding:15px 23px;border:0;border-radius:8px;min-height:52px;text-decoration:none;cursor:pointer;box-shadow:none}
+    .nav .nav-cta{font-size:15px;min-height:44px;padding:10px 17px}
+    .nav .nav-cta:hover,.hero .btn:hover,#join-btn:hover{background:#ffb676;transform:none}
+    #join-btn:disabled{opacity:.65;cursor:wait}
+    :focus-visible{outline:3px solid #ffe2ae;outline-offset:4px}
+    section[id]{scroll-margin-top:96px}
+    main .hero{position:relative;text-align:left;padding:clamp(44px,6vw,88px) 0}
+    .hero h1{font-size:clamp(44px,7vw,88px);line-height:1.03;letter-spacing:-.045em;margin:0}
+    .hero .lede{max-width:min(54%,490px);margin:24px 0 28px;font-size:clamp(17px,1.6vw,21px)}
+    .chai{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:36%;max-width:370px}
+    main #rules{margin:0;border-block:1px solid #413930;padding:26px 0;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+    #rules h2{margin:0;font-size:22px}.guidelines,.guidelines span{display:flex;align-items:center;gap:10px}.guidelines{flex-wrap:wrap;gap:16px 32px}
+    #faq details{border-top:1px solid #413930;padding:6px 0}#faq summary:hover{color:#ff933f}
+    @media(max-width:680px){.chai{position:static;transform:none;width:124px;margin-bottom:16px}.hero .lede{max-width:none}.nav .brand{font-size:17px}.nav nav{gap:12px}.nav .nav-cta{padding:9px 12px}.guidelines{align-items:start;flex-direction:column}main #rules{display:block}#rules h2{margin-bottom:16px}.hero .btn{width:100%}}
+    @media(max-width:390px){.brand svg{display:none}.nav nav a[href="#rules"]{display:none}}
+  </style>
 </head>
 <body>
   <header class="nav">
-    <a class="brand" href="#top">Lucknow Tpot</a>
+    <a class="brand" href="#top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M7 6V3m5 3V3"/></svg>Lucknow Tpot</a>
     <nav>
       <a href="#rules">Rules</a>
-      <a class="nav-cta" href="#join">Join</a>
+      <a class="nav-cta" href="#join">Apply to join</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero">
-      <p class="eyebrow">Discord community · Lucknow</p>
+      <svg class="chai" viewBox="0 0 360 330" aria-hidden="true" fill="none" stroke="#100e0c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="#fa8735" d="M22 213l136-75 179 82v22l-139 78-176-84z"/>
+        <path fill="#fff0d0" d="M29 207v22l169 83 132-74v-21z"/>
+        <path fill="#ff913e" d="M22 204l137-74 178 82-139 78z"/>
+        <path d="M198 290v21M48 191l175 84M232 239l-20 1 1 11m56-31 20-1-1-11m-48 39 19-36"/>
+        <ellipse cx="157" cy="198" rx="76" ry="31" fill="#c85422" stroke="none"/>
+        <path fill="#ffefce" d="M80 85l21 115c7 30 111 30 118 0l21-115z"/>
+        <path fill="#df6929" d="M91 111l18 84c6 23 96 23 102 0l18-84z"/>
+        <ellipse cx="160" cy="84" rx="80" ry="34" fill="#fff0d0"/>
+        <ellipse cx="160" cy="89" rx="68" ry="25" fill="#a73d1b"/>
+        <path stroke="#ffd59c" d="M109 87q12-13 38-13m-26 14 8-3m-15 49 10 55m23-48 2 54m28-54-4 55m32-64-9 56"/>
+        <path stroke="#fff0d0" stroke-width="6" d="M146 85c22-24-26-32-1-65m30 61c21-24-18-30 3-47"/>
+      </svg>
       <h1>Lucknow tech,<br />over <span class="accent">chai.</span></h1>
-      <p class="lede">Meet people in tech around Lucknow. Drop in for a casual chat, share a bit of code or recommend your favourite café to work from.</p>
-      <div class="chips" aria-label="Who it's for">
-        <span>Developers</span><span>Students</span><span>Designers</span>
-        <span>Founders</span><span>AI / Data</span>
-      </div>
-      <a class="btn" href="#join">Apply to join →</a>
+      <p class="lede">Share code, find a café to work from, or drop in for a casual chat with people in Lucknow’s tech community.</p>
+      <a class="btn" href="#join">Apply to join <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </section>
 
     <section id="rules" class="block">
       <h2 class="block-title">Rules</h2>
-      <div class="chips big">
-        <span>Be decent</span>
-        <span>No spam or scams</span>
-        <span>Don't share invites</span>
+      <div class="guidelines">
+        <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5c-3-3-6-2-8 1-2-3-5-4-8-1s-2 6 0 8l8 8 8-8q4-5 0-8Z"/></svg>Respect each other</span>
+        <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .01 0M6 6l12 12"/></svg>No spam or scams</span>
+        <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Keep invites private</span>
       </div>
     </section>
 

@@ -49,7 +49,7 @@ function render() {
       </div>
       <p class="app-meta">
         ${esc(a.role)} · here for: ${esc(a.lookingFor)} · prefers: <strong>${esc(a.platform || '—')}</strong><br>
-        DMs open: ${a.dmOpen ? '✅ confirmed' : '—'} · Applied ${fmtDate(a.appliedAt)}
+        ${a.email ? 'Email: ' + esc(a.email) + ' · ' : ''}DMs open: ${a.dmOpen ? '✅ confirmed' : '—'} · Applied ${fmtDate(a.appliedAt)}
       </p>
       <div class="app-actions">
         <a class="primary" href="https://x.com/${bare}" target="_blank" rel="noopener">Verify on X ↗</a>

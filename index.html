@@ -61,7 +61,8 @@
       <p class="micro">No instant link — we check every X handle by hand, then DM your invite on X. Keep your DMs open.</p>
       <form id="join-form" novalidate>
         <label>Name<input name="name" type="text" autocomplete="name" maxlength="60" required placeholder="Your name" /></label>
-        <label>X handle<input name="handle" type="text" maxlength="30" required placeholder="@yourhandle" /></label>
+        <label>Twitter / X username<input name="handle" type="text" maxlength="30" required placeholder="@yourhandle" /></label>
+        <label>Email <span style="font-weight:400">(optional)</span><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" /></label>
         <label>I am a
           <select name="role" required>
             <option value="">Choose</option>
@@ -73,8 +74,8 @@
         <label class="wide">Would you like to join via Discord or WhatsApp?
           <select name="platform" required>
             <option value="">Choose</option>
-            <option>Discord</option>
             <option>WhatsApp</option>
+            <option>Discord</option>
           </select>
         </label>
         <label class="check wide"><input name="dmOpen" type="checkbox" required /><span>📩 My X DMs are open, so you can send me the invite there.</span></label>

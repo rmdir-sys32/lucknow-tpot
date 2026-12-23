@@ -119,6 +119,7 @@ module.exports = async function handler(req, res) {
     area: clean(body.area, 60) || 'Lucknow',
     lookingFor: clean(body.lookingFor, 140),
     platform: clean(body.platform, 20),
+    email: clean(body.email, 120).toLowerCase(),
   };
 
   if (!application.name || !application.role || !application.lookingFor || !['Discord','WhatsApp'].includes(application.platform)) {
@@ -129,6 +130,9 @@ module.exports = async function handler(req, res) {
   }
   if (body.agree !== true) {
     return res.status(400).json({ error: 'Please agree to the rules.' });
+  }
+  if (application.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(application.email)) {
+    return res.status(400).json({ error: 'That email looks invalid — fix it or leave it blank.' });
   }
   if (body.dmOpen !== true) {
     return res.status(400).json({ error: 'Please confirm your X DMs are open so we can send your invite.' });

@@ -82,6 +82,14 @@
     @media(max-width:680px){.hero .chai{width:158px}#chai-flip{width:100%}.hero::before{background:#1b100b99}.join-light{width:46px;right:5px}}
     body,body *:not(.post-wrap, .post-wrap *){font-family:"Times New Roman",Times,serif!important}
     @media(max-width:680px){#chai-flip{font-size:clamp(29px,8.4vw,46px)}#chai-flip .word-swap{font-size:clamp(34px,11.7vw,60px)}}
+
+    .news-ticker{position:relative;z-index:60;display:flex;align-items:stretch;background:#7a1f14;color:#ffe9d2;border-bottom:1px solid #ffb45366;font:500 14px/1.45 system-ui;overflow:hidden}
+    .news-tag{flex:0 0 auto;display:flex;align-items:center;background:#ffb453;color:#3a1503;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:12px;padding:8px 14px}
+    .news-track{overflow:hidden;flex:1;display:flex;align-items:center}
+    .news-track p{margin:0;padding:8px 0;white-space:nowrap;animation:news-scroll 45s linear infinite}
+    .news-ticker:hover .news-track p{animation-play-state:paused}
+    @keyframes news-scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+    @media(prefers-reduced-motion:reduce){.news-track p{animation:none;white-space:normal;padding:8px 14px}}
   </style>
   <link rel="stylesheet" href="/flip.css" />
   <script defer src="/flip.js"></script>
@@ -120,6 +128,10 @@
     <path fill="url(#arches)" d="M0 0h1440v900H0z"/>
     <path fill="url(#shade)" d="M0 0h1440v900H0z"/>
   </svg>
+  <div class="news-ticker" role="note" aria-label="Community notice">
+    <span class="news-tag">Please note</span>
+    <div class="news-track"><p>The admins and moderation team are not responsible for any member's behaviour, actions, or dealings — inside or outside this community. Keep your personal details and contact information secure and share them only at your own discretion and risk. Be a good part of the community, and look out for yourself.</p></div>
+  </div>
   <header class="nav">
     <a class="brand" href="#top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M7 6V3m5 3V3"/></svg>Lucknow Tpot</a>
     <nav>

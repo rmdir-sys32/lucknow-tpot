@@ -126,7 +126,7 @@ function render() {
       </div>
       <p class="app-meta">
         ${esc(a.role)} · here for: ${esc(a.lookingFor)} · prefers: <strong>${esc(a.platform || '—')}</strong><br>
-        ${a.email ? 'Email: ' + esc(a.email) + ' · ' : ''}${a.whatsapp ? 'WhatsApp: ' + esc(a.whatsapp) + ' · ' : ''}DMs open: ${a.dmOpen ? '✅ confirmed' : '—'} · Applied ${fmtDate(a.appliedAt)}
+        ${a.about ? '<strong>About:</strong> ' + esc(a.about) + '<br>' : ''}${a.workingOn ? '<strong>Working on:</strong> ' + esc(a.workingOn) + '<br>' : ''}${a.canHelp ? '<strong>Can help with:</strong> ' + esc(a.canHelp) + '<br>' : ''}${a.email ? 'Email: ' + esc(a.email) + ' · ' : ''}${a.whatsapp ? 'WhatsApp: ' + esc(a.whatsapp) + ' · ' : ''}DMs open: ${a.dmOpen ? '✅ confirmed' : '—'} · Applied ${fmtDate(a.appliedAt)}
       </p>
       <div class="app-actions">
         <a class="primary" href="https://x.com/${bare}" target="_blank" rel="noopener">Verify on X ↗</a>
@@ -190,7 +190,7 @@ document.getElementById('export').addEventListener('click', () => {
   URL.revokeObjectURL(url);
 });
 document.getElementById('export-csv').addEventListener('click', () => {
-  const cols = ['name','handle','email','whatsapp','role','lookingFor','platform','status','dmOpen','appliedAt'];
+  const cols = ['name','handle','email','whatsapp','role','lookingFor','about','workingOn','canHelp','platform','status','dmOpen','appliedAt'];
   const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const csv = [cols.join(','), ...applications.map((a) => cols.map((c) => cell(c === 'status' ? (a.status || 'pending') : a[c])).join(','))].join('\n');
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));

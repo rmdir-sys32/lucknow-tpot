@@ -42,8 +42,23 @@ form.addEventListener('submit', async (event) => {
   data.agree = form.agree.checked;
   data.dmOpen = form.dmOpen.checked;
 
-  if (!data.name?.trim() || !data.handle?.trim() || !data.role || !data.lookingFor?.trim()) {
+  if (!data.name?.trim() || !data.handle?.trim() || !data.role || !data.lookingFor?.trim() || !data.about?.trim() || !data.workingOn?.trim() || !data.canHelp?.trim()) {
     showResult('err', '<h3>Almost there</h3><p>Please fill every field.</p>');
+    return;
+  }
+  if ((data.about || '').trim().length < 100) {
+    showResult('err', '<h3>Tell us a bit more about yourself</h3><p>Please write a few proper sentences (around 50 words). This helps us keep the community genuine.</p>');
+    form.about.focus();
+    return;
+  }
+  if ((data.workingOn || '').trim().length < 20) {
+    showResult('err', '<h3>What are you working on?</h3><p>Please add a line or two about what you are currently building or working on.</p>');
+    form.workingOn.focus();
+    return;
+  }
+  if ((data.canHelp || '').trim().length < 20) {
+    showResult('err', '<h3>How can you help?</h3><p>Everyone brings something. Please add a line about how you could help or contribute to the community.</p>');
+    form.canHelp.focus();
     return;
   }
   if (data.role === 'Other' && !data.roleOther?.trim()) {

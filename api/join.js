@@ -162,6 +162,9 @@ module.exports = async function handler(req, res) {
     roleOther: clean(body.roleOther, 80),
     area: clean(body.area, 60) || 'Lucknow',
     lookingFor: clean(body.lookingFor, 140),
+    about: clean(body.about, 600),
+    workingOn: clean(body.workingOn, 400),
+    canHelp: clean(body.canHelp, 400),
     platform: clean(body.platform, 20),
     email: clean(body.email, 120).toLowerCase(),
     whatsapp: clean(body.whatsapp, 20),
@@ -171,7 +174,7 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'You picked "Other" — please tell us what you do / how you define yourself.' });
   }
   if (application.role === 'Other') application.role = `Other: ${application.roleOther}`;
-  if (!application.name || !application.role || !application.lookingFor || !['Discord','WhatsApp'].includes(application.platform)) {
+  if (!application.name || !application.role || !application.lookingFor || application.about.length < 100 || application.workingOn.length < 20 || application.canHelp.length < 20 || !['Discord','WhatsApp'].includes(application.platform)) {
     return res.status(400).json({ error: 'Please fill every field.' });
   }
   if (!/^@[A-Za-z0-9_]{1,15}$/.test(application.handle)) {

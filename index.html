@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Lucknow Tpot — Chai, Café &amp; Code in Lucknow</title>
-  <meta name="description" content="Lucknow Tpot is a casual place to hang out, talk tech and find your next hackathon partner or co-founder." />
+  <title>Lucknow Tpot: Chai, Café &amp; Code in Lucknow</title>
+  <meta name="description" content="Lucknow Tpot (Tech People of Twitter), a community for builders in Lucknow: developers, working professionals, startup founders and future co-founders." />
   <meta name="keywords" content="Lucknow tech community, Lucknow developers, Lucknow startups, hackathon Lucknow, tech meetup Lucknow, Lucknow Tpot" />
   <meta name="author" content="Lucknow Tpot" />
   <meta name="robots" content="index, follow" />
@@ -12,17 +12,17 @@
   <link rel="canonical" href="https://lucknow-tpot.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Lucknow Tpot" />
-  <meta property="og:title" content="Lucknow Tpot — Chai, Café & Code in Lucknow" />
+  <meta property="og:title" content="Lucknow Tpot: Chai, Café & Code in Lucknow" />
   <meta property="og:description" content="A casual tech community for people from Lucknow. Hang out, talk tech, find your next hackathon partner or co-founder." />
   <meta property="og:url" content="https://lucknow-tpot.vercel.app/" />
   <meta property="og:image" content="https://lucknow-tpot.vercel.app/assets/clock-tower.webp" />
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Lucknow Tpot — Chai, Café & Code in Lucknow" />
+  <meta name="twitter:title" content="Lucknow Tpot: Chai, Café & Code in Lucknow" />
   <meta name="twitter:description" content="A casual tech community for people from Lucknow. Hang out, talk tech, find your next hackathon partner or co-founder." />
   <meta name="twitter:image" content="https://lucknow-tpot.vercel.app/assets/clock-tower.webp" />
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"Lucknow Tpot","url":"https://lucknow-tpot.vercel.app/","description":"A casual tech community for people from Lucknow — developers, students, designers and founders.","areaServed":{"@type":"City","name":"Lucknow"},"sameAs":["https://x.com/tabishcodes"]}
+  {"@context":"https://schema.org","@type":"Organization","name":"Lucknow Tpot","url":"https://lucknow-tpot.vercel.app/","description":"A casual tech community for people from Lucknow. Developers, students, designers and founders.","areaServed":{"@type":"City","name":"Lucknow"},"sameAs":["https://x.com/tabishcodes"]}
   </script>
   <link rel="stylesheet" href="/styles.css" />
 <style>
@@ -47,13 +47,13 @@
     @media(max-width:390px){.brand svg{display:none}.nav nav a[href="#rules-faq"]{display:none}}
     #join-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
     #join-form label:not(.check){display:flex;flex-direction:column;gap:8px;min-width:0;font-size:16px;font-weight:600;line-height:1.4}
-    #join-form label:not(.check) :is(input,select){box-sizing:border-box;width:100%;min-width:0;height:50px;margin:auto 0 0;padding:0 14px;background-color:#100f0d;border:1px solid #61594e;border-radius:8px;color:#fff5e4;font:400 16px/1.4 system-ui;color-scheme:dark}
+    #join-form label:not(.check) :is(input,select,textarea){box-sizing:border-box;width:100%;min-width:0;height:50px;margin:auto 0 0;padding:0 14px;background-color:#100f0d;border:1px solid #61594e;border-radius:8px;color:#fff5e4;font:400 16px/1.4 system-ui;color-scheme:dark}
     #join-form input::placeholder,#join-form select:invalid{color:#bcb3a7;opacity:1}
     #join-form select option{color:#fff5e4;background:#100f0d}
     #join-form .wide{grid-column:1/-1}
     #join-form .check{display:flex;flex-direction:row;align-items:flex-start;gap:12px;margin:0;font:400 16px/1.5 system-ui;cursor:pointer}
     #join-form .check input{appearance:auto;flex:0 0 20px;width:20px;height:20px;min-height:0;padding:0;margin:2px 0;accent-color:#ff933f;cursor:pointer}
-    #join-form :is(input,select):focus-visible{outline:2px solid #ff933f;outline-offset:2px}
+    #join-form :is(input,select,textarea):focus-visible{outline:2px solid #ff933f;outline-offset:2px}
     #join-form .check a{color:#ffae6a;text-decoration:underline}
     @media(max-width:700px){#join-form{grid-template-columns:minmax(0,1fr);gap:18px}}
   
@@ -65,7 +65,7 @@
     .lamps{position:absolute;right:0;top:0;width:42%;height:110px;overflow:visible;pointer-events:none}
     .chai{top:60%;width:40%;right:0;max-width:445px}
     #join-form{background:#261a14;border-color:#62422b}
-    #join-form label:not(.check) :is(input,select){background-color:#17100c;border-color:#79573d}
+    #join-form label:not(.check) :is(input,select,textarea){background-color:#17100c;border-color:#79573d}
     .shelf{width:clamp(132px,22vw,240px);float:right;margin-top:-24px;pointer-events:none}
     #faq details:first-of-type{clear:both}
     #signup-total{color:#f4c994;font-size:15px;margin:16px 0 0;font-variant-numeric:tabular-nums}
@@ -108,6 +108,8 @@
     .news-track p{margin:0;padding:8px 0;white-space:nowrap;animation:news-scroll 38s linear infinite}
     @keyframes news-scroll{from{transform:translateX(50vw)}to{transform:translateX(-100%)}}
     @media(prefers-reduced-motion:reduce){.news-track p{animation:none;white-space:normal;padding:8px 14px}}
+    #join-form [hidden]{display:none!important}
+    #join-form textarea{height:auto!important;min-height:96px;padding:12px 14px!important;resize:vertical}
   </style>
   <link rel="stylesheet" href="/flip.css" />
   <script defer src="/flip.js"></script>
@@ -148,7 +150,7 @@
   </svg>
   <div class="news-ticker" role="note" aria-label="Community notice">
     <span class="news-tag">Please note</span>
-    <div class="news-track"><p>The admins and moderation team are not responsible for any member's behaviour, actions, or dealings — inside or outside this community. Keep your personal details and contact information secure and share them only at your own discretion and risk. Be a good part of the community, and look out for yourself.</p></div>
+    <div class="news-track"><p>The admins and moderation team are not responsible for any member's behaviour, actions, or dealings, inside or outside this community. Keep your personal details and contact information secure and share them only at your own discretion and risk. Be a good part of the community, and look out for yourself.</p></div>
   </div>
   <header class="nav">
     <a class="brand" href="#top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M7 6V3m5 3V3"/></svg>Lucknow Tpot</a>
@@ -188,17 +190,16 @@
         <path fill="#ffcf8c" stroke="none" d="M228 140q-40-19-14-20 9 0 14 6 5-6 14-6 26 1-14 20"/>
         <path d="M176 185q45 35 104 1" stroke="#ec712d" stroke-width="7"/>
       </svg>
-      <p class="local">Lucknow’s tech community</p>
+      <p class="local">Lucknow’s tech community · Tpot = Tech People of Twitter</p>
       <h1 id="chai-flip" aria-label="Chai, Code,">Chai, Code,</h1>
-      <p class="lede">Lucknow Tpot is a casual place to hang out, talk tech and find your next hackathon partner or co-founder.</p>
+      <p class="lede">Lucknow Tpot is <strong>Tech People of Twitter</strong> from Lucknow. A place for builders: developers, designers, working professionals, startup founders and future co-founders to hang out, talk tech, learn from each other, and find your next hackathon partner or co-founder.</p>
       <a class="btn" href="#join">Apply to join <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <p id="signup-total" hidden></p>
     </section>
 
     <section id="members" aria-labelledby="origin-heading">
       <div><p class="local">Lucknow Tpot</p><h2 id="origin-heading">It started with a tweet</h2>
-        <p>On 22 December 2026, @rmdir_sys32 asked who in Lucknow was up for tea or coffee. @tabishcodes quoted the post and offered to start a group.</p>
-        <p>The tweet caught the attention of many people in Lucknow, so we started Lucknow Tpot to keep the conversation going.</p>
+        <p>One tweet brought Lucknow's tech people together. Lucknow Tpot is where that conversation continues.</p>
         <a href="https://x.com/tabishcodes/status/2135440074838003852" target="_blank" rel="noopener noreferrer">View the conversation on X ↗</a>
       </div>
       <div class="post-wrap">
@@ -243,7 +244,7 @@
       <form id="join-form">
         <label>Name<input name="name" type="text" autocomplete="name" maxlength="60" required placeholder="Your name" /></label>
         <label>X handle<input name="handle" type="text" maxlength="30" required placeholder="@yourhandle" /></label>
-        <label><span>Email <span style="font-weight:400;color:var(--muted)">(required — we'll email you the join link, no spam)</span></span><input name="email" type="email" required autocomplete="email" maxlength="120" placeholder="you@example.com" /></label>
+        <label><span>Email <span style="font-weight:400;color:var(--muted)">(required, we'll email you the join link, no spam)</span></span><input name="email" type="email" required autocomplete="email" maxlength="120" placeholder="you@example.com" /></label>
         <label>Your role
           <select name="role" required>
             <option value="">Select your role</option>
@@ -251,9 +252,11 @@
             <option>Founder / indie hacker</option><option>Data / AI</option><option>Other</option>
           </select>
         </label>
-        <p id="whatsapp-note" class="micro wide" hidden style="margin:0;border:1px solid rgba(255,180,83,.35);border-radius:12px;padding:12px 16px;line-height:1.55">⚠️ <strong>Using WhatsApp means your phone number will be visible to other members.</strong> Please do not entertain direct messages from people you don't know — if you choose to, it's entirely at your own responsibility.</p>
         <label id="role-other-wrap" class="wide" hidden>What do you do? How do you define yourself?<input name="roleOther" type="text" maxlength="80" placeholder="e.g. Video editor, CA student, hardware tinkerer…" /></label>
         <label>What brings you here?<input name="lookingFor" type="text" maxlength="140" required placeholder="Meet people, share code…" /></label>
+        <label class="wide">Tell us about yourself in 50 words or so<textarea name="about" required minlength="100" maxlength="600" rows="4" placeholder="Who are you, where are you from, what is your background? Write at least a few proper sentences, this is how we filter out randoms."></textarea></label>
+        <label class="wide">What are you currently working on?<textarea name="workingOn" required minlength="20" maxlength="400" rows="3" placeholder="A startup, a side project, your job, learning something new? Tell us what is keeping you busy."></textarea></label>
+        <label class="wide">How can you help people in the community?<span style="font-weight:400;color:var(--muted);font-size:.9rem;line-height:1.5">A community is only as good as its people. Everyone here brings something: knowledge to share, experience to guide with, or just curiosity to experiment alongside others. What could you offer, big or small?</span><textarea name="canHelp" required minlength="20" maxlength="400" rows="3" placeholder="e.g. I can help with React and job referrals. Or: I am early in my journey, but I show up, ask good questions and share what I learn."></textarea></label>
         <label>Preferred platform
           <select name="platform" required>
             <option value="">Select a platform</option>
@@ -261,10 +264,12 @@
             <option>Discord</option>
           </select>
         </label>
+        <p id="whatsapp-note" class="wide" hidden style="margin:0;background:#f7e3c3;color:#4a2c10;font-weight:700;border-radius:12px;padding:14px 18px;line-height:1.55">⚠️ Using WhatsApp means your phone number will be visible to other members. Please do not entertain direct messages from people you don't know. If you choose to, it's entirely at your own responsibility.</p>
         <div class="wide" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
           <label class="check" style="flex:1;min-width:240px"><input name="dmOpen" type="checkbox" required /><span>My X DMs are open for the invite.</span></label>
           <a href="https://x.com/settings/direct_messages" target="_blank" rel="noopener noreferrer" style="font-size:.85rem;font-weight:600;color:#ffb453;text-decoration:none;border:1px solid rgba(255,180,83,.45);border-radius:999px;padding:6px 14px;white-space:nowrap">Open X message settings ↗</a>
         </div>
+        <p class="wide" style="margin:0;background:#f7e3c3;color:#4a2c10;font-weight:700;border-radius:12px;padding:14px 18px;line-height:1.55">⚠️ Please note: promotion of any company, startup, startup program, or internship program is not allowed in this community. Any kind of promotion must be approved by the moderators first.</p>
         <label class="check wide"><input name="agree" type="checkbox" required /><span>I agree to the <a href="#rules-faq">community rules</a>.</span></label>
         <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <button class="btn wide" type="submit" id="join-btn">Submit application</button>
@@ -290,16 +295,16 @@
       </svg><h2 class="block-title" id="faq-title">FAQs</h2>
 <details id="rules-faq" open><summary><strong>What are the community rules?</strong></summary>
       <ol style="margin:14px 0;padding-left:22px;display:grid;gap:12px;line-height:1.55">
-        <li><strong>Respect everyone.</strong> No harassment, abuse, hate speech, or personal attacks — disagree with ideas, never target people. This includes DMs, not just public channels.</li>
-        <li><strong>No spam, scams, or self-promo floods.</strong> No crypto schemes, referral spam, mass DMs, or repeated promotion. Share your work when it's relevant; don't use the community as an ad board.</li>
-        <li><strong>Protect privacy — yours and others'.</strong> Never share anyone's phone number, address, email, photos, or private conversations without their clear permission. Doxxing means an instant, permanent ban.</li>
-        <li><strong>Keep invites private.</strong> Your invite is for you alone. Don't forward invite links or bring in people who haven't been approved — everyone joins through the application so we know who's in the room.</li>
+        <li><strong>Respect everyone.</strong> No harassment, abuse, hate speech, or personal attacks. Disagree with ideas, never target people. This includes DMs, not just public channels.</li>
+        <li><strong>No promotion without moderator approval.</strong> Do not promote any company, startup, startup program, or internship program here. No crypto schemes, referral spam, mass DMs, or repeated self-promotion either. Any kind of promotion must be approved by the moderators first. Sharing your own work for feedback is welcome; using the community as an ad board is not.</li>
+        <li><strong>Protect privacy, yours and others'.</strong> Never share anyone's phone number, address, email, photos, or private conversations without their clear permission. Doxxing means an instant, permanent ban.</li>
+        <li><strong>Keep invites private.</strong> Your invite is for you alone. Don't forward invite links or bring in people who haven't been approved. Everyone joins through the application so we know who's in the room.</li>
         <li><strong>Keep it legal and clean.</strong> No illegal content or activity, no pirated material, no NSFW content. If it would get you in trouble offline, it doesn't belong here.</li>
-        <li><strong>Be a good community member.</strong> Help when you can, credit others' work, keep discussions on-topic, and don't derail threads. We're here to build, learn, and meet — act like it.</li>
-        <li><strong>Moderation is final.</strong> Admins and moderators may warn, mute, remove, or ban anyone who breaks these rules, with or without prior warning depending on severity. Arguing with a mod decision in public channels is itself a violation — take it to DMs, respectfully.</li>
+        <li><strong>Be a good community member.</strong> Help when you can, credit others' work, keep discussions on-topic, and don't derail threads. We're here to build, learn, and meet. Act like it.</li>
+        <li><strong>Moderation is final.</strong> Admins and moderators may warn, mute, remove, or ban anyone who breaks these rules, with or without prior warning depending on severity. Arguing with a mod decision in public channels is itself a violation. Take it to DMs, respectfully.</li>
       </ol>
       <p class="micro" style="border:1px solid rgba(255,180,83,.35);border-radius:12px;padding:12px 16px;margin:0 0 8px">
-        <strong>Please note:</strong> the admins and moderation team are not responsible for any member's behaviour, actions, or dealings — inside or outside this community. Keep your personal details and contact information secure and share them only at your own discretion and risk. Be a good part of the community, and look out for yourself.
+        <strong>Please note:</strong> the admins and moderation team are not responsible for any member's behaviour, actions, or dealings, inside or outside this community. Keep your personal details and contact information secure and share them only at your own discretion and risk. Be a good part of the community, and look out for yourself.
       </p>
       </details>
             <details><summary style="cursor:pointer;padding:12px 0"><strong>Who can join?</strong></summary><p class="micro">Real people with an established X account are welcome. There is no minimum follower count. Everyone must follow the community rules. Rule violations will not be tolerated.</p></details>

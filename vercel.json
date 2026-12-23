@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/admin.html",
+      "source": "/admin",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -18,5 +18,13 @@
       ]
     }
   ],
-  "cleanUrls": true
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/join",
+      "destination": "/#join",
+      "permanent": false
+    }
+  ]
 }

@@ -7,10 +7,10 @@
 
 const crypto = require('crypto');
 
-const attempts = new Map(); // ip -> {count, resetAt} best-effort brute-force brake
+const ratelimit = require('./_ratelimit'); // persistent (Blob-backed) brute-force brake
 
 function sign(payload) {
-  return crypto.createHmac('sha256', process.env.ADMIN_PASSWORD).update(payload).digest('base64url');
+  return crypto.createHmac('sha256', process.env.SESSION_SECRET || process.env.ADMIN_PASSWORD).update(payload).digest('base64url');
 }
 
 function issueToken() {
@@ -32,19 +32,16 @@ function validToken(token) {
   }
 }
 
-function checkPassword(req, given) {
+async function checkPassword(req, given) {
   const ip = (req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
-  const now = Date.now();
-  const entry = attempts.get(ip);
-  if (entry && entry.resetAt > now && entry.count >= 20) return 'locked';
+  if (await ratelimit.isLimited('login', ip, 10)) return 'locked';
   const a = crypto.createHash('sha256').update(String(given || '')).digest();
   const b = crypto.createHash('sha256').update(process.env.ADMIN_PASSWORD).digest();
   if (crypto.timingSafeEqual(a, b)) {
-    attempts.delete(ip);
+    await ratelimit.clear('login', ip);
     return 'ok';
   }
-  if (!entry || entry.resetAt <= now) attempts.set(ip, { count: 1, resetAt: now + 15 * 60 * 1000 });
-  else entry.count += 1;
+  await ratelimit.hit('login', ip, 10, 15 * 60 * 1000);
   return 'denied';
 }
 
@@ -70,7 +67,7 @@ module.exports = async (req, res) => {
 
   // Login: exchange the admin password for a signed, expiring token.
   if (req.method === 'POST') {
-    const check = checkPassword(req, (req.body || {}).password);
+    const check = await checkPassword(req, (req.body || {}).password);
     if (check === 'locked') return res.status(429).json({ error: 'Too many attempts. Try again in 15 minutes.' });
     if (check !== 'ok') return res.status(401).json({ error: 'Wrong password.' });
     return res.status(200).json({ token: issueToken() });

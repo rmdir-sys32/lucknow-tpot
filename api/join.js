@@ -24,16 +24,13 @@ const crypto = require('crypto');
 // It slows down abuse; it is not a security boundary. The real gates
 // are the captcha (optional), the one-use invite, and mod verification
 // of the intro post inside Discord.
-const hits = new Map();
+const ratelimit = require('./_ratelimit');
 const WINDOW_MS = 60 * 60 * 1000; // 1 hour
 const MAX_PER_WINDOW = 5;
 
-function rateLimited(key) {
-  const now = Date.now();
-  const recent = (hits.get(key) || []).filter((t) => now - t < WINDOW_MS);
-  recent.push(now);
-  hits.set(key, recent);
-  return recent.length > MAX_PER_WINDOW;
+async function rateLimited(key) {
+  const [scope, ...rest] = key.split(':');
+  return ratelimit.hit(`join-${scope}`, rest.join(':'), MAX_PER_WINDOW, WINDOW_MS);
 }
 
 function clean(value, max) {
@@ -195,7 +192,7 @@ module.exports = async function handler(req, res) {
   application.dmOpen = true;
 
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
-  if (rateLimited(ip) || rateLimited(application.handle.toLowerCase())) {
+  if (await rateLimited(`ip:${ip}`) || await rateLimited(`handle:${application.handle.toLowerCase()}`)) {
     return res.status(429).json({ error: 'Too many invite requests. Try again in an hour — or use the link you already got.' });
   }
 

@@ -61,9 +61,50 @@
     .portraits button:active{cursor:grabbing;z-index:3}
     @media(max-width:680px){main .hero{padding-top:76px}.lamps{width:50%;height:84px}.chai{width:184px}.shelf{margin-top:-12px}#members{grid-template-columns:1fr}.portraits{max-width:330px}}
     @media(prefers-reduced-motion:reduce){.portraits button{transition:none}}
+  
+    body{isolation:isolate;overflow-x:clip}
+    .cafe-view{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+    main>section{position:relative;isolation:isolate}
+    main>section::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none}
+    main .hero{background:none}
+    .hero::before{background:linear-gradient(90deg,#180e0bd6 0%,#180e0b99 48%,#33150822 100%)}
+    #members::before{background:#382016ab}
+    main #rules{background:none;border:0;margin:0}
+    #rules::before{background:#132322ed;border-block:1px solid #96653888}
+    main #join,main #faq{margin:0;padding:54px 0}
+    #join::before{background:#21120d99}
+    #faq::before,body footer{background:#170e0cde}
+    .join-light{width:60px;height:88px;position:absolute;right:16px;top:13px;overflow:visible;pointer-events:none}
+    .hero .chai{width:35%;right:2%}
+    #chai-flip{width:57%;display:flex;align-items:center;min-height:96px;letter-spacing:normal}
+    #chai-flip>div{flex-wrap:wrap}
+    @media(max-width:680px){.hero .chai{width:158px}#chai-flip{width:100%}.hero::before{background:#1b100b99}.join-light{width:46px;right:5px}}
   </style>
+  <link rel="stylesheet" href="/flip.css" />
+  <script defer src="/flip.js"></script>
 </head>
 <body>
+  <svg class="cafe-view" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#2e1916"/><stop offset=".62" stop-color="#db7238"/><stop offset="1" stop-color="#5c2a1c"/></linearGradient>
+      <pattern id="street" width="204" height="300" patternUnits="userSpaceOnUse" y="510">
+        <path fill="#361d19" d="M0 300V98h18V68h23V32Q82-22 123 32v36h21v56h60v176Z"/>
+        <g fill="#bd6839" stroke="#69361f" stroke-width="5"><path d="M33 155v-42q16-34 32 0v42Zm50 0v-42q16-34 32 0v42Z"/></g>
+        <path stroke="#af6036" stroke-width="3" d="M0 174h145M18 75h126"/>
+      </pattern>
+      <pattern id="arches" width="480" height="900" patternUnits="userSpaceOnUse">
+        <path fill="#1b100c" fill-rule="evenodd" d="M0 0h480v900H0z M40 760V310Q40 178 130 150Q175 92 240 67Q305 92 350 150Q440 178 440 310V760Z"/>
+        <g fill="none" stroke="#bd7443" stroke-width="5"><path d="M24 760V310Q24 165 119 137Q169 72 240 49Q311 72 361 137Q456 165 456 310V760M0 770H480M0 790H480"/></g>
+        <path stroke="#24130e" stroke-width="12" d="M240 66V760M35 325H445M35 568H445"/>
+      </pattern>
+      <radialGradient id="shade"><stop stop-color="#160e0c" stop-opacity=".97"/><stop offset="1" stop-color="#190f0b" stop-opacity=".54"/></radialGradient>
+    </defs>
+    <path fill="url(#dusk)" d="M0 0h1440v900H0z"/>
+    <circle cx="1220" cy="444" r="91" fill="#ffc16d"/>
+    <path fill="url(#street)" d="M0 510h1440v390H0z"/>
+    <path fill="url(#arches)" d="M0 0h1440v900H0z"/>
+    <path fill="url(#shade)" d="M0 0h1440v900H0z"/>
+  </svg>
   <header class="nav">
     <a class="brand" href="#top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M7 6V3m5 3V3"/></svg>Lucknow Tpot</a>
     <nav>
@@ -78,17 +119,8 @@
       <defs><radialGradient id="amber"><stop stop-color="#ffc856" stop-opacity=".38"/><stop offset="1" stop-color="#ff972c" stop-opacity="0"/></radialGradient></defs>
       <g transform="translate(44 55) scale(0.84)"><circle cy="30" r="108" fill="url(#amber)"/><path d="M0 -90V0" stroke="#ae7750" stroke-width="3"/><g stroke="#160e09" stroke-width="3"><circle cy="25" r="13" fill="#fff4a9"/><path d="M-8 0h16l24 25h-64Z" fill="#cd622e"/><path d="M-6 2l-10 20" stroke="#ffb950"/></g></g><g transform="translate(185 24) scale(0.62)"><circle cy="30" r="108" fill="url(#amber)"/><path d="M0 -90V0" stroke="#ae7750" stroke-width="3"/><g stroke="#160e09" stroke-width="3"><circle cy="25" r="13" fill="#fff4a9"/><path d="M-8 0h16l24 25h-64Z" fill="#cd622e"/><path d="M-6 2l-10 20" stroke="#ffb950"/></g></g><g transform="translate(302 66) scale(1)"><circle cy="30" r="108" fill="url(#amber)"/><path d="M0 -90V0" stroke="#ae7750" stroke-width="3"/><g stroke="#160e09" stroke-width="3"><circle cy="25" r="13" fill="#fff4a9"/><path d="M-8 0h16l24 25h-64Z" fill="#cd622e"/><path d="M-6 2l-10 20" stroke="#ffb950"/></g></g>
       </svg>
-      <svg class="chai" style="overflow:visible" viewBox="0 0 445 330" aria-hidden="true" fill="none" stroke="#100e0c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-        <g transform="translate(370 4)" stroke="#20130e" stroke-width="4" stroke-linejoin="round">
-          <circle cy="72" r="115" fill="url(#amber)" stroke="none"/>
-          <ellipse cy="204" rx="40" ry="11" fill="#8e4f2b"/><ellipse cy="199" rx="39" ry="10" fill="#e8a852"/>
-          <path d="M-6 62h12v118l12 18q-17 6-36 0l12-18Z" fill="#df9849"/>
-          <path d="M30 65v47" stroke="#f4c476" stroke-width="2.5"/><circle cx="30" cy="114" r="5" fill="#ffc460"/>
-          <circle cy="12" r="9" fill="#dc9648"/>
-          <path fill="#ffac45" d="M-38 14Q0 3 38 14L61 80Q0 95-61 80Z"/>
-          <path d="M-22 14l-14 63M-8 14l-5 61M8 14l5 61M22 14l14 63" stroke="#fff2b4"/>
-          <ellipse cy="80" rx="61" ry="9" fill="#ffe9a0"/><path d="M-15 81q15 29 30 0" fill="#fff6bc"/>
-        </g>
+      <svg class="chai" style="overflow:visible" viewBox="0 0 360 330" aria-hidden="true" fill="none" stroke="#100e0c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        
         <path fill="#fa8735" d="M22 213l136-75 179 82v22l-139 78-176-84z"/>
         <path fill="#fff0d0" d="M29 207v22l169 83 132-74v-21z"/>
         <path fill="#ff913e" d="M22 204l137-74 178 82-139 78z"/>
@@ -112,14 +144,14 @@
         <path d="M176 185q45 35 104 1" stroke="#ec712d" stroke-width="7"/>
       </svg>
       <p class="local">Lucknow’s tech community</p>
-      <h1>Chai, Café<br />&amp; <span class="accent">Code.</span></h1>
+      <h1 id="chai-flip" aria-label="Chai and Café, Code, Coding, Collaborate, Coffee and Create">Chai &amp; Café</h1>
       <p class="lede">Lucknow Tpot is a casual place to hang out, talk tech and find your next hackathon partner or co-founder.</p>
       <a class="btn" href="#join">Apply to join <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <p id="signup-total" hidden></p>
     </section>
 
     <section id="members" hidden>
-      <div><p class="local">Community preview · Illustrated avatars</p><h2>Who’s at the table?</h2><p><svg width="32" height="26" viewBox="0 0 32 26" fill="none" stroke="#ffb567" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-right:6px"><path d="M2 22C1 7 17 7 13 16S1 7 28 4m-6-2 7 2-4 6"/></svg>Drag a portrait in a circle, then flick it.</p></div>
+      <div><h2>Who’s at the table?</h2><p>We’re a community of people in Lucknow who share ideas, help each other out and sometimes build things together.</p></div>
       <div class="portraits" aria-label="Sample avatars"></div>
     </section>
     <script>
@@ -232,6 +264,16 @@
     </section>
 
     <section id="join" class="block join">
+      <svg aria-hidden="true" class="join-light" viewBox="300 0 140 225"><g transform="translate(370 4)" stroke="#20130e" stroke-width="4" stroke-linejoin="round">
+          <circle cy="72" r="115" fill="url(#amber)" stroke="none"/>
+          <ellipse cy="204" rx="40" ry="11" fill="#8e4f2b"/><ellipse cy="199" rx="39" ry="10" fill="#e8a852"/>
+          <path d="M-6 62h12v118l12 18q-17 6-36 0l12-18Z" fill="#df9849"/>
+          <path d="M30 65v47" stroke="#f4c476" stroke-width="2.5"/><circle cx="30" cy="114" r="5" fill="#ffc460"/>
+          <circle cy="12" r="9" fill="#dc9648"/>
+          <path fill="#ffac45" d="M-38 14Q0 3 38 14L61 80Q0 95-61 80Z"/>
+          <path d="M-22 14l-14 63M-8 14l-5 61M8 14l5 61M22 14l14 63" stroke="#fff2b4"/>
+          <ellipse cy="80" rx="61" ry="9" fill="#ffe9a0"/><path d="M-15 81q15 29 30 0" fill="#fff6bc"/>
+        </g></svg>
       <h2 class="block-title">Apply to join</h2>
       <form id="join-form">
         <label>Name<input name="name" type="text" autocomplete="name" maxlength="60" required placeholder="Your name" /></label>

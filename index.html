@@ -229,8 +229,10 @@
             <option>Discord</option>
           </select>
         </label>
-        <label class="check wide"><input name="dmOpen" type="checkbox" required /><span>My X DMs are open for the invite.</span></label>
-        <p class="micro wide" style="margin:0"><a href="https://x.com/settings/direct_messages" target="_blank" rel="noopener noreferrer">Open X message settings ↗</a></p>
+        <div class="wide" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <label class="check" style="flex:1;min-width:240px"><input name="dmOpen" type="checkbox" required /><span>My X DMs are open for the invite.</span></label>
+          <a href="https://x.com/settings/direct_messages" target="_blank" rel="noopener noreferrer" style="font-size:.85rem;font-weight:600;color:#ffb453;text-decoration:none;border:1px solid rgba(255,180,83,.45);border-radius:999px;padding:6px 14px;white-space:nowrap">Open X message settings ↗</a>
+        </div>
         <label class="check wide"><input name="agree" type="checkbox" required /><span>I agree to the <a href="#rules-faq">community rules</a>.</span></label>
         <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <button class="btn wide" type="submit" id="join-btn">Submit application</button>

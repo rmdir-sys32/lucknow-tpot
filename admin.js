@@ -118,16 +118,31 @@ function render() {
     const status = a.status || 'pending';
     const handle = esc(a.handle);
     const bare = handle.replace('@', '');
+    const section = (title, text, full) => text ? `<div class="app-section${full ? ' full' : ''}"><h4>${title}</h4><p>${esc(text)}</p></div>` : '';
+    const linkedinHref = a.linkedin ? (/^https?:\/\//i.test(a.linkedin) ? a.linkedin : 'https://' + a.linkedin.replace(/^\/+/, '')) : '';
     return `
     <article class="app-card">
       <div class="app-top">
-        <span class="app-name">${esc(a.name)} <a href="https://x.com/${bare}" target="_blank" rel="noopener">${handle}</a></span>
+        <span class="app-name">${esc(a.name)}<a href="https://x.com/${bare}" target="_blank" rel="noopener">${handle}</a></span>
         <span class="badge ${status}">${status}</span>
       </div>
-      <p class="app-meta">
-        ${esc(a.role)} · here for: ${esc(a.lookingFor)} · prefers: <strong>${esc(a.platform || '—')}</strong><br>
-        ${a.about ? '<strong>About:</strong> ' + esc(a.about) + '<br>' : ''}${a.workingOn ? '<strong>Working on:</strong> ' + esc(a.workingOn) + '<br>' : ''}${a.canHelp ? '<strong>Can help with:</strong> ' + esc(a.canHelp) + '<br>' : ''}${a.email ? 'Email: ' + esc(a.email) + ' · ' : ''}${a.whatsapp ? 'WhatsApp: ' + esc(a.whatsapp) + ' · ' : ''}DMs open: ${a.dmOpen ? '✅ confirmed' : '—'} · Applied ${fmtDate(a.appliedAt)}
-      </p>
+      <div class="app-chips">
+        <span class="chip">${esc(a.role)}</span>
+        <span class="chip">Prefers <strong>${esc(a.platform || '—')}</strong></span>
+        <span class="chip">DMs ${a.dmOpen ? '✅ open' : '—'}</span>
+        <span class="chip">Applied ${fmtDate(a.appliedAt)}</span>
+      </div>
+      <div class="app-sections">
+        ${section('About', a.about, true)}
+        ${section('Currently working on', a.workingOn)}
+        ${section('How they can help', a.canHelp)}
+        ${section('Here for', a.lookingFor, !a.workingOn && !a.canHelp)}
+      </div>
+      <div class="app-contact">
+        ${a.email ? `<span>✉️ <a href="mailto:${esc(a.email)}">${esc(a.email)}</a></span>` : ''}
+        ${a.linkedin ? `<span>in <a href="${esc(linkedinHref)}" target="_blank" rel="noopener">${esc(a.linkedin)}</a></span>` : ''}
+        ${a.whatsapp ? `<span>WhatsApp: ${esc(a.whatsapp)}</span>` : ''}
+      </div>
       <div class="app-actions">
         <a class="primary" href="https://x.com/${bare}" target="_blank" rel="noopener">Verify on X ↗</a>
         ${status !== 'invited' ? `<button data-path="${esc(a.pathname)}" data-status="invited">Mark invited</button>` : ''}
@@ -190,7 +205,7 @@ document.getElementById('export').addEventListener('click', () => {
   URL.revokeObjectURL(url);
 });
 document.getElementById('export-csv').addEventListener('click', () => {
-  const cols = ['name','handle','email','whatsapp','role','lookingFor','about','workingOn','canHelp','platform','status','dmOpen','appliedAt'];
+  const cols = ['name','handle','email','linkedin','whatsapp','role','lookingFor','about','workingOn','canHelp','platform','status','dmOpen','appliedAt'];
   const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const csv = [cols.join(','), ...applications.map((a) => cols.map((c) => cell(c === 'status' ? (a.status || 'pending') : a[c])).join(','))].join('\n');
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));

@@ -52,6 +52,24 @@
     .toolbar input { color:#1c1917 !important; background:#fff; }
     .admin-head h1 { color:#fff; }
     button:focus-visible, a:focus-visible, input:focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
+
+    .app-card { padding:18px 20px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+    .app-top { align-items:flex-start; }
+    .app-name { font-size:1.12rem; }
+    .app-name a { color:#ea580c; text-decoration:none; font-weight:600; font-size:.95rem; margin-left:6px; }
+    .app-name a:hover { text-decoration:underline; }
+    .app-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+    .chip { font-size:.8rem; font-weight:600; color:#44403c; background:#f5f5f4; border:1px solid #e7e5e4; border-radius:999px; padding:3px 10px; }
+    .chip strong { color:#1c1917; }
+    .app-sections { display:grid; grid-template-columns:1fr 1fr; gap:12px 20px; margin-top:14px; }
+    .app-section.full { grid-column:1 / -1; }
+    .app-section h4 { margin:0 0 3px; font-size:.72rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:#a16207; }
+    .app-section p { margin:0; color:#292524; font-size:.94rem; line-height:1.55; }
+    .app-contact { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:14px; padding-top:12px; border-top:1px solid #f0efed; font-size:.88rem; color:#57534e; }
+    .app-contact a { color:#ea580c; text-decoration:none; font-weight:600; word-break:break-all; }
+    .app-contact a:hover { text-decoration:underline; }
+    .app-actions { margin-top:14px; padding-top:14px; border-top:1px solid #f0efed; }
+    @media (max-width:640px) { .app-sections { grid-template-columns:1fr; } .app-card { padding:16px; } }
     .empty { text-align:center; color:#78716c; padding:40px 0; }
       .table-wrap { overflow-x:auto; background:#fff; border:1px solid #e7e5e4; border-radius:14px; }
     table { border-collapse:collapse; width:100%; font-size:.92rem; color:#1c1917; }

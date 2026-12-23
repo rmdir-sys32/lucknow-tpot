@@ -167,6 +167,7 @@ module.exports = async function handler(req, res) {
     canHelp: clean(body.canHelp, 400),
     platform: clean(body.platform, 20),
     email: clean(body.email, 120).toLowerCase(),
+    linkedin: clean(body.linkedin, 120),
     whatsapp: clean(body.whatsapp, 20),
   };
 

@@ -68,7 +68,8 @@
     #join-form label:not(.check) :is(input,select,textarea){background-color:#17100c;border-color:#79573d}
     .shelf{width:clamp(132px,22vw,240px);float:right;margin-top:-24px;pointer-events:none}
     #faq details:first-of-type{clear:both}
-    #signup-total{color:#f4c994;font-size:15px;margin:16px 0 0;font-variant-numeric:tabular-nums}
+    #signup-total{text-align:center;color:#f4c994;font-size:clamp(18px,2vw,21px);margin:26px auto 0;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+    #signup-total strong{color:#ffb567;font-size:1.35em;font-family:Georgia,serif;font-weight:700}
     #members[hidden]{display:none}
     #members{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;border-top:1px solid #62422b;padding:40px 0;scroll-margin-top:80px}
     #members h2{font-size:clamp(34px,4vw,52px);line-height:1.05;margin:12px 0}
@@ -219,7 +220,7 @@
           if(!response.ok) throw Error();
           const {count} = await response.json();
           if(!Number.isSafeInteger(count) || count < 0) throw Error();
-          total.textContent = count.toLocaleString('en-IN') + (count === 1 ? ' person has applied' : ' people have applied');
+          total.innerHTML = '<strong>' + count.toLocaleString('en-IN') + '</strong>' + (count === 1 ? ' person has applied' : ' people have applied');
           total.hidden = false;
         } catch { total.hidden = true; }
       }
@@ -359,5 +360,30 @@
     <button id="success-close" style="background:#ff933f;color:#170e06;font:700 16px system-ui;border:0;border-radius:8px;padding:12px 28px;cursor:pointer">Got it</button>
   </dialog>
   <style>#success-dialog::backdrop{background:#000a}</style>
+
+  <aside id="guidelines-popup" hidden role="status" aria-label="Community guidelines updated" style="position:fixed;right:18px;bottom:18px;z-index:60;max-width:min(340px,calc(100vw - 36px));background:#261a14;color:#ffefd6;border:1px solid #ff933f;border-radius:16px;padding:18px 20px;box-shadow:0 18px 50px #000c;font:400 15px/1.55 system-ui">
+    <button id="guidelines-popup-close" aria-label="Dismiss" style="position:absolute;top:8px;right:12px;background:none;border:0;color:#ffb453;font-size:20px;line-height:1;cursor:pointer;padding:4px">×</button>
+    <p style="margin:0 24px 6px 0;font-weight:700;font-size:16px">📢 Community guidelines upgraded</p>
+    <p style="margin:0 0 12px;color:#e8d5bd">We have updated what is allowed and not allowed to share in Lucknow Tpot. Please take a minute to read them.</p>
+    <a href="#rules-faq" id="guidelines-popup-link" style="display:inline-block;background:#ff933f;color:#170e06;font-weight:700;text-decoration:none;border-radius:8px;padding:9px 16px">Read the guidelines →</a>
+  </aside>
+  <script>
+    (function () {
+      var KEY = 'tpot-guidelines-2026-12-23';
+      var popup = document.getElementById('guidelines-popup');
+      try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+      setTimeout(function () { popup.hidden = false; }, 900);
+      function dismiss() {
+        popup.hidden = true;
+        try { localStorage.setItem(KEY, 'seen'); } catch (e) {}
+      }
+      document.getElementById('guidelines-popup-close').addEventListener('click', dismiss);
+      document.getElementById('guidelines-popup-link').addEventListener('click', function () {
+        var rules = document.getElementById('rules-faq');
+        if (rules) rules.open = true;
+        dismiss();
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -28,18 +28,6 @@ function syncRoleOther() {
 }
 roleSelect.addEventListener('change', syncRoleOther);
 
-const platformSelect = form.querySelector('[name="platform"]');
-const whatsappWrap = document.getElementById('whatsapp-wrap');
-const whatsappInput = form.querySelector('[name="whatsapp"]');
-const emailInput = form.querySelector('[name="email"]');
-function syncPlatform() {
-  const isWhatsApp = platformSelect.value === 'WhatsApp';
-  whatsappWrap.hidden = !isWhatsApp;
-  whatsappInput.required = isWhatsApp;
-  emailInput.required = isWhatsApp;
-  if (isWhatsApp) whatsappInput.focus();
-}
-platformSelect.addEventListener('change', syncPlatform);
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -57,8 +45,8 @@ form.addEventListener('submit', async (event) => {
     roleOtherInput.focus();
     return;
   }
-  if (data.platform === 'WhatsApp' && (!data.whatsapp?.trim() || !data.email?.trim())) {
-    showResult('err', '<h3>WhatsApp details needed</h3><p>Since you prefer WhatsApp, please add your WhatsApp number and email so we can reach you.</p>');
+  if (!data.email?.trim()) {
+    showResult('err', '<h3>Email needed</h3><p>Please add your email — that\'s where we\'ll send your join link.</p>');
     return;
   }
   if (!data.dmOpen) {

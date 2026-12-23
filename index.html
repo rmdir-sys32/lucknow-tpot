@@ -213,7 +213,7 @@
       <form id="join-form">
         <label>Name<input name="name" type="text" autocomplete="name" maxlength="60" required placeholder="Your name" /></label>
         <label>X handle<input name="handle" type="text" maxlength="30" required placeholder="@yourhandle" /></label>
-        <label><span>Email <span style="font-weight:400;color:var(--muted)">(optional — easier to send you the channel link, no spam)</span></span><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" /></label>
+        <label><span>Email <span style="font-weight:400;color:var(--muted)">(required — we'll email you the join link, no spam)</span></span><input name="email" type="email" required autocomplete="email" maxlength="120" placeholder="you@example.com" /></label>
         <label>Your role
           <select name="role" required>
             <option value="">Select your role</option>
@@ -230,7 +230,6 @@
             <option>Discord</option>
           </select>
         </label>
-        <label id="whatsapp-wrap" class="wide" hidden>WhatsApp number<input name="whatsapp" type="tel" autocomplete="tel" maxlength="20" placeholder="+91 98765 43210" /></label>
         <div class="wide" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
           <label class="check" style="flex:1;min-width:240px"><input name="dmOpen" type="checkbox" required /><span>My X DMs are open for the invite.</span></label>
           <a href="https://x.com/settings/direct_messages" target="_blank" rel="noopener noreferrer" style="font-size:.85rem;font-weight:600;color:#ffb453;text-decoration:none;border:1px solid rgba(255,180,83,.45);border-radius:999px;padding:6px 14px;white-space:nowrap">Open X message settings ↗</a>

@@ -183,16 +183,11 @@ module.exports = async function handler(req, res) {
   if (body.agree !== true) {
     return res.status(400).json({ error: 'Please agree to the rules.' });
   }
-  if (application.platform === 'WhatsApp') {
-    if (!application.whatsapp || application.whatsapp.replace(/\D/g, '').length < 10) {
-      return res.status(400).json({ error: 'Since you prefer WhatsApp, please add a valid WhatsApp number.' });
-    }
-    if (!application.email) {
-      return res.status(400).json({ error: 'Since you prefer WhatsApp, email is required so we can reach you.' });
-    }
+  if (!application.email) {
+    return res.status(400).json({ error: 'Email is required — that is where we send your join link.' });
   }
   if (application.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(application.email)) {
-    return res.status(400).json({ error: 'That email looks invalid — fix it or leave it blank.' });
+    return res.status(400).json({ error: 'That email looks invalid — please check it.' });
   }
   if (body.dmOpen !== true) {
     return res.status(400).json({ error: 'Please confirm your X DMs are open so we can send your invite.' });

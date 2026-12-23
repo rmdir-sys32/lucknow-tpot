@@ -58,21 +58,47 @@ async function verifyTurnstile(token, ip) {
 }
 
 async function storeApplication(application) {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return false;
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return { stored: false, backedUp: false };
+  const record = { ...application, status: 'pending', appliedAt: new Date().toISOString() };
+  const payload = JSON.stringify(record, null, 2);
+  const stamp = record.appliedAt.replace(/[:.]/g, '-');
+  const handle = application.handle.replace('@', '');
+  let stored = false;
+  let backedUp = false;
   try {
     const { put } = require('@vercel/blob');
-    const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-    const handle = application.handle.replace('@', '');
-    await put(
-      `applications/${stamp}-${handle}.json`,
-      JSON.stringify({ ...application, status: 'pending', appliedAt: new Date().toISOString() }, null, 2),
-      { access: 'private', contentType: 'application/json', addRandomSuffix: true }
-    );
-    return true;
+    await put(`applications/${stamp}-${handle}.json`, payload,
+      { access: 'private', contentType: 'application/json', addRandomSuffix: true });
+    stored = true;
+    // Backup copy in a separate, date-partitioned prefix. Admin status
+    // changes never touch backups/, so this stays a pristine record of
+    // every submission exactly as it arrived.
+    try {
+      await put(`backups/${record.appliedAt.slice(0, 10)}/${stamp}-${handle}.json`, payload,
+        { access: 'private', contentType: 'application/json', addRandomSuffix: true });
+      backedUp = true;
+    } catch (err) {
+      console.error('Application backup failed:', err);
+    }
   } catch (err) {
     console.error('Application storage failed:', err);
-    return false;
   }
+  // Optional off-platform backup: set BACKUP_WEBHOOK_URL in Vercel to
+  // POST every application as JSON to an external endpoint (e.g. a
+  // Google Apps Script writing to a Sheet, or a private webhook).
+  if (process.env.BACKUP_WEBHOOK_URL) {
+    try {
+      const res = await fetch(process.env.BACKUP_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+      });
+      if (res.ok) backedUp = true;
+    } catch (err) {
+      console.error('Backup webhook failed:', err);
+    }
+  }
+  return { stored, backedUp };
 }
 
 async function logToMods(application, inviteCode) {
@@ -178,13 +204,14 @@ module.exports = async function handler(req, res) {
   // Set AUTO_INVITE=true (with a bot token) to switch to instant
   // one-time invites later.
   if (process.env.AUTO_INVITE !== 'true') {
-    const stored = await storeApplication(application);
+    const { stored, backedUp } = await storeApplication(application);
     const notified = await logToMods(application, '(application — verify X handle)');
     if (!stored && !notified) {
       return res.status(503).json({ error: 'Applications are not open yet. Please try again later.' });
     }
     return res.status(200).json({
       applied: true,
+      backedUp,
       name: application.name.split(' ')[0],
       handle: application.handle,
     });

@@ -103,6 +103,15 @@ document.getElementById('show-pass').addEventListener('change', (e) => {
 document.getElementById('password').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') document.getElementById('login-btn').click();
 });
+document.getElementById('export').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(applications, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `lucknow-tpot-applications-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
 document.getElementById('refresh').addEventListener('click', () => load().catch((e) => alert(e.message)));
 document.getElementById('logout').addEventListener('click', () => {
   sessionStorage.removeItem('lt-admin-token');

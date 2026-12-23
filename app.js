@@ -17,6 +17,17 @@ function escapeHtml(s) {
   }[c]));
 }
 
+const roleSelect = form.querySelector('[name="role"]');
+const roleOtherWrap = document.getElementById('role-other-wrap');
+const roleOtherInput = form.querySelector('[name="roleOther"]');
+function syncRoleOther() {
+  const isOther = roleSelect.value === 'Other';
+  roleOtherWrap.hidden = !isOther;
+  roleOtherInput.required = isOther;
+  if (isOther) roleOtherInput.focus();
+}
+roleSelect.addEventListener('change', syncRoleOther);
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
@@ -26,6 +37,11 @@ form.addEventListener('submit', async (event) => {
 
   if (!data.name?.trim() || !data.handle?.trim() || !data.role || !data.lookingFor?.trim()) {
     showResult('err', '<h3>Almost there</h3><p>Please fill every field.</p>');
+    return;
+  }
+  if (data.role === 'Other' && !data.roleOther?.trim()) {
+    showResult('err', '<h3>Tell us what you do</h3><p>You picked "Other" — please write what you do / how you define yourself.</p>');
+    roleOtherInput.focus();
     return;
   }
   if (!data.dmOpen) {

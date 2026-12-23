@@ -162,12 +162,17 @@ module.exports = async function handler(req, res) {
     name: clean(body.name, 60),
     handle: clean(body.handle, 30).replace(/^@+/, '@'),
     role: clean(body.role, 40),
+    roleOther: clean(body.roleOther, 80),
     area: clean(body.area, 60) || 'Lucknow',
     lookingFor: clean(body.lookingFor, 140),
     platform: clean(body.platform, 20),
     email: clean(body.email, 120).toLowerCase(),
   };
 
+  if (application.role === 'Other' && !application.roleOther) {
+    return res.status(400).json({ error: 'You picked "Other" — please tell us what you do / how you define yourself.' });
+  }
+  if (application.role === 'Other') application.role = `Other: ${application.roleOther}`;
   if (!application.name || !application.role || !application.lookingFor || !['Discord','WhatsApp'].includes(application.platform)) {
     return res.status(400).json({ error: 'Please fill every field.' });
   }

@@ -218,9 +218,10 @@
           <select name="role" required>
             <option value="">Select your role</option>
             <option>Student</option><option>Developer</option><option>Designer</option>
-            <option>Founder / indie hacker</option><option>Data / AI</option><option>Other tech</option>
+            <option>Founder / indie hacker</option><option>Data / AI</option><option>Other</option>
           </select>
         </label>
+        <label id="role-other-wrap" class="wide" hidden>What do you do? How do you define yourself?<input name="roleOther" type="text" maxlength="80" placeholder="e.g. Video editor, CA student, hardware tinkerer…" /></label>
         <label>What brings you here?<input name="lookingFor" type="text" maxlength="140" required placeholder="Meet people, share code…" /></label>
         <label>Preferred platform
           <select name="platform" required>
@@ -229,10 +230,8 @@
             <option>Discord</option>
           </select>
         </label>
-        <div class="wide" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-          <label class="check" style="flex:1;min-width:240px"><input name="dmOpen" type="checkbox" required /><span>My X DMs are open for the invite.</span></label>
-          <a href="https://x.com/settings/direct_messages" target="_blank" rel="noopener noreferrer" style="font-size:.85rem;font-weight:600;color:#ffb453;text-decoration:none;border:1px solid rgba(255,180,83,.45);border-radius:999px;padding:6px 14px;white-space:nowrap">Open X message settings ↗</a>
-        </div>
+        <label class="check wide"><input name="dmOpen" type="checkbox" required /><span>My X DMs are open for the invite.</span></label>
+        <p class="micro wide" style="margin:0"><a href="https://x.com/settings/direct_messages" target="_blank" rel="noopener noreferrer">Open X message settings ↗</a></p>
         <label class="check wide"><input name="agree" type="checkbox" required /><span>I agree to the <a href="#rules-faq">community rules</a>.</span></label>
         <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <button class="btn wide" type="submit" id="join-btn">Submit application</button>
@@ -256,20 +255,11 @@
         <g transform="matrix(15 6 -15 6 136 27)" stroke-width=".13"><rect width="4" height="4" fill="#ffdf9c"/><rect x="1" y="0" width="1" height="1" fill="#805040"/><rect x="3" y="0" width="1" height="1" fill="#805040"/><rect x="0" y="1" width="1" height="1" fill="#805040"/><rect x="2" y="1" width="1" height="1" fill="#805040"/><rect x="1" y="2" width="1" height="1" fill="#805040"/><rect x="3" y="2" width="1" height="1" fill="#805040"/><rect x="0" y="3" width="1" height="1" fill="#805040"/><rect x="2" y="3" width="1" height="1" fill="#805040"/></g>
         <path d="M111 51q10-10 6-21h9q-4 11 6 21-11 6-21 0Z" fill="#ffb453"/><circle cx="121" cy="27" r="8" fill="#ffb453"/><path d="M142 57q10-10 6-21h9q-4 11 6 21-11 6-21 0Z" fill="#ffeac1"/><circle cx="152" cy="33" r="8" fill="#ffeac1"/>
       </svg><h2 class="block-title" id="faq-title">FAQs</h2>
-<details id="rules-faq" open><summary><strong>What are the community rules?</strong></summary>
-      <ol style="margin:14px 0;padding-left:22px;display:grid;gap:12px;line-height:1.55">
-        <li><strong>Respect everyone.</strong> No harassment, abuse, hate speech, or personal attacks — disagree with ideas, never target people. This includes DMs, not just public channels.</li>
-        <li><strong>No spam, scams, or self-promo floods.</strong> No crypto schemes, referral spam, mass DMs, or repeated promotion. Share your work when it's relevant; don't use the community as an ad board.</li>
-        <li><strong>Protect privacy — yours and others'.</strong> Never share anyone's phone number, address, email, photos, or private conversations without their clear permission. Doxxing means an instant, permanent ban.</li>
-        <li><strong>Keep invites private.</strong> Your invite is for you alone. Don't forward invite links or bring in people who haven't been approved — everyone joins through the application so we know who's in the room.</li>
-        <li><strong>Keep it legal and clean.</strong> No illegal content or activity, no pirated material, no NSFW content. If it would get you in trouble offline, it doesn't belong here.</li>
-        <li><strong>Be a good community member.</strong> Help when you can, credit others' work, keep discussions on-topic, and don't derail threads. We're here to build, learn, and meet — act like it.</li>
-        <li><strong>Moderation is final.</strong> Admins and moderators may warn, mute, remove, or ban anyone who breaks these rules, with or without prior warning depending on severity. Arguing with a mod decision in public channels is itself a violation — take it to DMs, respectfully.</li>
-      </ol>
-      <p class="micro" style="border:1px solid rgba(255,180,83,.35);border-radius:12px;padding:12px 16px;margin:0 0 8px">
-        <strong>Please note:</strong> the admins and moderation team are not responsible for any member's behaviour, actions, or dealings — inside or outside this community. Keep your personal details and contact information secure and share them only at your own discretion and risk. Be a good part of the community, and look out for yourself.
-      </p>
-      </details>
+<details id="rules-faq"><summary><strong>What are the community rules?</strong></summary><div class="guidelines">
+        <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5c-3-3-6-2-8 1-2-3-5-4-8-1s-2 6 0 8l8 8 8-8q4-5 0-8Z"/></svg>Respect each other</span>
+        <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .01 0M6 6l12 12"/></svg>No spam or scams</span>
+        <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Keep invites private</span>
+      </div></details>
             <details><summary style="cursor:pointer;padding:12px 0"><strong>Who can join?</strong></summary><p class="micro">Real people with an established X account are welcome. There is no minimum follower count. Everyone must follow the community rules. Rule violations will not be tolerated.</p></details>
       <details>
         <summary style="cursor:pointer;padding:12px 0"><strong>How do I join?</strong></summary>

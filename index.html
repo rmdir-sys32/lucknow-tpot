@@ -76,10 +76,12 @@
     #faq::before,body footer{background:#170e0cde}
     .join-light{width:60px;height:88px;position:absolute;right:16px;top:13px;overflow:visible;pointer-events:none}
     .hero .chai{width:35%;right:2%}
-    #chai-flip{width:59%;display:block;font-size:clamp(36px,6vw,74px);line-height:1.13;letter-spacing:-.045em}
-    #chai-flip .word-swap{display:flex;align-items:center;gap:.4em;margin-top:.42em;color:#ffac60;font:600 clamp(22px,3vw,36px)/1.24 ui-monospace,Consolas,monospace;letter-spacing:-.045em}
-    #chai-flip .word-swap svg{height:1em;width:1em;flex:none}
+    #chai-flip{width:59%;display:block;font-size:clamp(30px,5.4vw,58px);line-height:1.13;letter-spacing:-.045em}
+    #chai-flip .word-swap{display:flex;align-items:center;gap:.18em;margin-top:.08em;color:#ffac60;font:400 clamp(36px,7vw,76px)/1.12 "Times New Roman",Times,serif;letter-spacing:-.035em;white-space:nowrap}
+    #chai-flip .word-swap svg{height:.68em;width:.68em;flex:none}
     @media(max-width:680px){.hero .chai{width:158px}#chai-flip{width:100%}.hero::before{background:#1b100b99}.join-light{width:46px;right:5px}}
+    body,body *:not(.post-wrap, .post-wrap *){font-family:"Times New Roman",Times,serif!important}
+    @media(max-width:680px){#chai-flip{font-size:clamp(29px,8.4vw,46px)}#chai-flip .word-swap{font-size:clamp(34px,11.7vw,60px)}}
   </style>
   <link rel="stylesheet" href="/flip.css" />
   <script defer src="/flip.js"></script>
@@ -145,7 +147,7 @@
         <path d="M176 185q45 35 104 1" stroke="#ec712d" stroke-width="7"/>
       </svg>
       <p class="local">Lucknow’s tech community</p>
-      <h1 id="chai-flip" aria-label="Chai and Code">Chai and Code</h1>
+      <h1 id="chai-flip" aria-label="Chai and Code,">Chai and Code,</h1>
       <p class="lede">Lucknow Tpot is a casual place to hang out, talk tech and find your next hackathon partner or co-founder.</p>
       <a class="btn" href="#join">Apply to join <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <p id="signup-total" hidden></p>

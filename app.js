@@ -28,6 +28,12 @@ function syncRoleOther() {
 }
 roleSelect.addEventListener('change', syncRoleOther);
 
+const platformSelect = form.querySelector('[name="platform"]');
+const whatsappNote = document.getElementById('whatsapp-note');
+platformSelect.addEventListener('change', () => {
+  whatsappNote.hidden = platformSelect.value !== 'WhatsApp';
+});
+
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();

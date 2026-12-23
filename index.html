@@ -62,7 +62,7 @@
       <form id="join-form" novalidate>
         <label>Name<input name="name" type="text" autocomplete="name" maxlength="60" required placeholder="Your name" /></label>
         <label>Twitter / X username<input name="handle" type="text" maxlength="30" required placeholder="@yourhandle" /></label>
-        <label>Email <span style="font-weight:400">(optional)</span><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" /></label>
+        <label><span>Email <span style="font-weight:400;color:var(--muted)">(optional)</span></span><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" /></label>
         <label>I am a
           <select name="role" required>
             <option value="">Choose</option>
@@ -71,7 +71,7 @@
           </select>
         </label>
         <label>Here for<input name="lookingFor" type="text" maxlength="140" required placeholder="People / learning / collaborators…" /></label>
-        <label class="wide">Would you like to join via Discord or WhatsApp?
+        <label>Join via
           <select name="platform" required>
             <option value="">Choose</option>
             <option>WhatsApp</option>

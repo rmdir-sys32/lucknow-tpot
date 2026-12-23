@@ -1,22 +1,28 @@
 "use client";
-import { LayoutTextFlip } from "./ui/layout-text-flip";
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import { createRoot } from "react-dom/client";
 
-const words = ["Café", "Code", "Coding", "Collaborate", "Coffee", "Create"];
+const words = ["Café", "Collaborate", "Create", "Coffee", "Coding", "Connect", "Community"];
 
 export default function LayoutTextFlipDemo() {
+  const [index, setIndex] = useState(0);
   const reduced = useReducedMotion();
-  return (
-    <motion.div className="relative mx-4 my-4 flex flex-col items-center justify-center gap-4 text-center sm:mx-0 sm:mb-0 sm:flex-row">
-      {reduced ? (
-        <>
-          <span className="text-2xl font-bold tracking-tight drop-shadow-lg md:text-4xl">Chai &amp; </span>
-          <span className="relative w-fit overflow-hidden rounded-md border border-transparent bg-white px-4 py-2 font-sans text-2xl font-bold tracking-tight text-black shadow-sm ring shadow-black/10 ring-black/10 drop-shadow-lg md:text-4xl dark:bg-neutral-900 dark:text-white dark:shadow-sm dark:ring-1 dark:shadow-white/10 dark:ring-white/10">Café</span>
-        </>
-      ) : <LayoutTextFlip text="Chai & " words={words} />}
-    </motion.div>
-  );
+  useEffect(() => {
+    if (reduced) return;
+    const timer = window.setInterval(() => setIndex(i => (i + 1) % words.length), 3000);
+    return () => window.clearInterval(timer);
+  }, [reduced]);
+
+  return <>
+    <span>Chai and Code</span>
+    <span className="word-swap" aria-hidden="true">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M7 6V3m5 3V3" />
+      </svg>
+      {words[index]}…
+    </span>
+  </>;
 }
 
 const target = document.getElementById("chai-flip");

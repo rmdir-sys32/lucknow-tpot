@@ -73,6 +73,10 @@
     .app-contact span { display:inline-flex; align-items:center; }
     .app-actions { margin-top:14px; padding-top:14px; border-top:1px solid #f0efed; }
     @media (max-width:640px) { .app-sections { grid-template-columns:1fr; } .app-card { padding:16px; } }
+    .section-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:26px 0 12px; color:#fff; }
+    .section-head h2 { margin:0; font-size:1.15rem; }
+    .section-head span { font-size:.85rem; font-weight:700; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.18); padding:4px 10px; border-radius:999px; }
+    .section-head:first-child { margin-top:6px; }
     .empty { text-align:center; color:#78716c; padding:40px 0; }
       .table-wrap { overflow-x:auto; background:#fff; border:1px solid #e7e5e4; border-radius:14px; }
     table { border-collapse:collapse; width:100%; font-size:.92rem; color:#1c1917; }
@@ -117,9 +121,10 @@
     </div>
     <div class="toolbar">
       <button data-filter="all" class="active">All</button>
-      <button data-filter="pending">Pending</button>
-      <button data-filter="invited">Invited</button>
+      <button data-filter="pending">Not sent</button>
+      <button data-filter="invited">Sent</button>
       <button data-filter="rejected">Rejected</button>
+      <button id="mark-emailed-sent" title="Mark current pending applicants with an email address as Sent">✓ Mark emailed as Sent</button>
       <input id="search" type="search" placeholder="Search name or @handle…" />
     </div>
     <div id="charts"></div>

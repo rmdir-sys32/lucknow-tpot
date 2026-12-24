@@ -6,6 +6,7 @@ const errEl = document.getElementById('login-err');
 let applications = [];
 let filter = 'all';
 let view = 'cards';
+const statusLabel = (s) => ({ pending: 'Not sent', invited: 'Sent', rejected: 'Rejected' }[s] || s);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const token = () => sessionStorage.getItem('lt-admin-token') || '';
@@ -67,8 +68,8 @@ function renderCharts() {
     <div class="chart-card"><h3>Who's applying</h3>${roleRows}</div>
     <div class="chart-card"><h3>Last 7 days</h3><div class="day-bars">${dayBars}</div></div>
     <div class="chart-card"><h3>Status</h3>
-      <div class="bar-row"><span>Pending</span><div class="bar-track"><div class="bar-fill" style="width:${(st('pending') / total) * 100}%;background:#f59e0b"></div></div><strong>${st('pending')}</strong></div>
-      <div class="bar-row"><span>Invited</span><div class="bar-track"><div class="bar-fill" style="width:${(st('invited') / total) * 100}%;background:#22c55e"></div></div><strong>${st('invited')}</strong></div>
+      <div class="bar-row"><span>Not sent</span><div class="bar-track"><div class="bar-fill" style="width:${(st('pending') / total) * 100}%;background:#f59e0b"></div></div><strong>${st('pending')}</strong></div>
+      <div class="bar-row"><span>Sent</span><div class="bar-track"><div class="bar-fill" style="width:${(st('invited') / total) * 100}%;background:#22c55e"></div></div><strong>${st('invited')}</strong></div>
       <div class="bar-row"><span>Rejected</span><div class="bar-track"><div class="bar-fill" style="width:${(st('rejected') / total) * 100}%;background:#ef4444"></div></div><strong>${st('rejected')}</strong></div>
     </div>
   </div>`;
@@ -80,8 +81,11 @@ function render() {
     (filter === 'all' || (a.status || 'pending') === filter) &&
     (!q || `${a.name} ${a.handle}`.toLowerCase().includes(q))
   );
+  const order = { pending: 0, invited: 1, rejected: 2 };
+  shown.sort((a, b) => (order[a.status || 'pending'] - order[b.status || 'pending']));
   const pending = applications.filter((a) => (a.status || 'pending') === 'pending').length;
-  countEl.textContent = `· ${applications.length} total · ${pending} pending`;
+  const sent = applications.filter((a) => (a.status || 'pending') === 'invited').length;
+  countEl.textContent = `· ${applications.length} total · ${pending} not sent · ${sent} sent`;
   renderCharts();
   if (view === 'table' && shown.length) {
     listEl.innerHTML = `<div class="table-wrap"><table><thead><tr>
@@ -93,8 +97,8 @@ function render() {
         <td><a href="https://x.com/${bare}" target="_blank" rel="noopener">${esc(a.handle)}</a></td>
         <td>${esc(a.email || '—')}</td><td>${esc(a.role)}</td>
         <td class="wrap">${esc(a.lookingFor)}</td><td>${esc(a.platform || '—')}</td>
-        <td><span class="badge ${status}">${status}</span></td><td>${fmtDate(a.appliedAt)}</td>
-        <td>${status !== 'invited' ? `<button data-path="${esc(a.pathname)}" data-status="invited">Invite</button>` : ''}
+        <td><span class="badge ${status}">${statusLabel(status)}</span></td><td>${fmtDate(a.appliedAt)}</td>
+        <td>${status !== 'invited' ? `<button data-path="${esc(a.pathname)}" data-status="invited">Mark sent</button>` : ''}
         ${status !== 'rejected' ? `<button data-path="${esc(a.pathname)}" data-status="rejected">Reject</button>` : ''}</td></tr>`;
       }).join('')}</tbody></table></div>`;
     listEl.querySelectorAll('button[data-status]').forEach((btn) => {
@@ -114,17 +118,20 @@ function render() {
     listEl.innerHTML = '<p class="empty">No applications here yet 🫖</p>';
     return;
   }
-  listEl.innerHTML = shown.map((a) => {
+  listEl.innerHTML = shown.map((a, idx) => {
     const status = a.status || 'pending';
     const handle = esc(a.handle);
     const bare = handle.replace('@', '');
     const section = (title, text, full) => text ? `<div class="app-section${full ? ' full' : ''}"><h4>${title}</h4><p>${esc(text)}</p></div>` : '';
     const linkedinHref = a.linkedin ? (/^https?:\/\//i.test(a.linkedin) ? a.linkedin : 'https://' + a.linkedin.replace(/^\/+/, '')) : '';
-    return `
+    const prevStatus = idx ? (shown[idx - 1].status || 'pending') : null;
+    const sectionCount = shown.filter((x) => (x.status || 'pending') === status).length;
+    const heading = status !== prevStatus ? `<div class="section-head"><h2>${statusLabel(status)}</h2><span>${sectionCount} ${sectionCount === 1 ? 'person' : 'people'}</span></div>` : '';
+    return `${heading}
     <article class="app-card">
       <div class="app-top">
         <span class="app-name">${esc(a.name)}<a href="https://x.com/${bare}" target="_blank" rel="noopener" title="View on X"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z"/></svg>${handle}</a></span>
-        <span class="badge ${status}">${status}</span>
+        <span class="badge ${status}">${statusLabel(status)}</span>
       </div>
       <div class="app-chips">
         <span class="chip">${esc(a.role)}</span>
@@ -145,9 +152,9 @@ function render() {
       </div>
       <div class="app-actions">
         <a class="primary" href="https://x.com/${bare}" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z"/></svg>Verify on X ↗</a>
-        ${status !== 'invited' ? `<button data-path="${esc(a.pathname)}" data-status="invited">Mark invited</button>` : ''}
+        ${status !== 'invited' ? `<button data-path="${esc(a.pathname)}" data-status="invited">Mark sent</button>` : ''}
         ${status !== 'rejected' ? `<button data-path="${esc(a.pathname)}" data-status="rejected">Reject</button>` : ''}
-        ${status !== 'pending' ? `<button data-path="${esc(a.pathname)}" data-status="pending">Back to pending</button>` : ''}
+        ${status !== 'pending' ? `<button data-path="${esc(a.pathname)}" data-status="pending">Move to Not sent</button>` : ''}
       </div>
     </article>`;
   }).join('');
@@ -166,6 +173,26 @@ function render() {
     });
   });
 }
+
+document.getElementById('mark-emailed-sent').addEventListener('click', async (e) => {
+  const targets = applications.filter((a) => (a.status || 'pending') === 'pending' && a.email && (a.appliedAt || '') <= '2026-12-24T10:30:00.000Z' && !/(test|form check|asdf)/i.test(`${a.name} ${a.handle} ${a.email}`));
+  if (!targets.length) { alert('No pending applicants with an email address.'); return; }
+  if (!confirm(`Mark ${targets.length} pending applicants with email as Sent? Rejected and no-email applicants will stay where they are.`)) return;
+  e.target.disabled = true;
+  e.target.textContent = 'Marking…';
+  try {
+    for (const app of targets) {
+      await api('PATCH', { pathname: app.pathname, status: 'invited' });
+      app.status = 'invited';
+    }
+    render();
+  } catch (err) {
+    alert(err.message);
+  } finally {
+    e.target.disabled = false;
+    e.target.textContent = '✓ Mark emailed as Sent';
+  }
+});
 
 async function load() {
   const data = await api('GET');
